@@ -23,3 +23,6 @@ __pycache__/
 *.key
 *.zip
 ~$*
+
+# Big outputs inside personal work folders
+/work/**/out/

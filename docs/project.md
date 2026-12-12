@@ -77,14 +77,6 @@ Before batch runs, record the grid, hyperparameters, tie rule and interpolation 
 
 ## 6. Planned implementation
 
-The [visible history](../src/ee608/protocol.py) is the shared interface. Pass a `SearchState` to each policy. A policy returns one power from `remaining_w` and a record of its decision. The replay driver reveals that measurement and calls `after_query` to build the next state. Add modules with their first working tests. Keep the workbook extractor at [src/prepare.py](../src/prepare.py).
-
-| Planned module under `src/ee608/` | Responsibility |
-|---|---|
-| `oracle.py` | Join scans to the requested area and return its score. Keep the hidden measurements here |
-| `gp.py` and `policies.py` | Fit on visible values, score candidate powers and return one choice. Keep interpolated values inside the model |
-| `replay.py` | Execute queries, log choices and save histories before evaluating them |
-| `evaluate.py` | Use the full sweep after replay to calculate exact hits, gaps and budgets |
-| `plots.py` | Read saved outputs and generate English figures from the same run |
+Code is written in each member's `work/` folder first. Each figure that supports a claim is then reduced to one script in `final/code/` that reads only `data/`; see [AGENTS.md](../AGENTS.md) and the [figure prompts](../prompts/). Keep the workbook extractor at [src/prepare.py](../src/prepare.py).
 
 Start with 10.960, 12.795 and 14.630 W at 40 kHz and 125 µm. Test that trial four sees only those scores. Show how the fourth measurement changes the prediction and decision for trial five. Expand to all starts after checking this trace.
