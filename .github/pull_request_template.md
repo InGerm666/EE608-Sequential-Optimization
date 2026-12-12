@@ -1,12 +1,12 @@
-## What changed and why?
+<!-- Put the English plot here. Drag in the PNG or embed the image from this repository at the pushed commit. -->
 
-<!-- Link any related issue. For joint work, describe each contributor's work. -->
+**Finding** — What changed, by how much, and under which conditions?
 
-## How did you check it?
+**Limit** — What can't we conclude from this figure?
 
-<!-- Give a command and observed outcome, or identify the reviewed slide or table. -->
+**Evidence** — Link the code and CSV. Identify the row or filter and one checked value.
 
-## Evidence and limitations
+**Reproduce** — Give one command from the repository root and the test outcome.
 
-<!-- For experiments, include the run configuration, data visibility check and result path.
-For reports, link the source tables and identify the claims they support. -->
+<!-- Replace N with the GitHub issue number. Omit this line if there is no issue. -->
+Closes #N

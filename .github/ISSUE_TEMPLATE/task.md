@@ -1,14 +1,18 @@
 ---
-name: Project task
-about: Agree on a question, deliverable and reproducible check.
+name: Figure request
+about: Choose one research question and define the plot that will answer it.
 ---
 
-## Question or change
+<!-- Title example: Figure 02 - Starting powers and GP predictions. The figure ID is independent of the issue number. -->
 
-## Expected output and location
+## What should the viewer learn?
 
-## Acceptance check
+<!-- One question. Refer to the figure ID in final/README.md. -->
 
-<!-- For comparisons, list conditions, starting powers, budgets and controls. -->
+## What should the plot show?
 
-## Dependencies or related work
+<!-- Give the condition, starting powers, methods or budget if different from docs/project.md. -->
+
+## What to submit
+
+One PR with the English plot first, its editable SVG, code, source CSV and rerun command. Check one plotted value and state one limitation.

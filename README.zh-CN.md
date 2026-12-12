@@ -8,6 +8,20 @@ Yi Lu · Yingjie Ma · Xinhai Liu
 
 [项目书](docs/project.zh-CN.md) · [输入数据](data/README.zh-CN.md) · [交付清单与上传目录](final/README.zh-CN.md)
 
+## 从一张图开始
+
+![认领一张图，同一次提交附上代码和 CSV，复核图中的数字后再做汇报。](docs/figure-workflow.png)
+
+先[选一个研究问题](CONTRIBUTING.md#pick-a-question)，再把下面任意一句发给 Codex 或 Claude Code。图号对应交付清单，Issue 编号由 GitHub 分配。
+
+**还没有 Issue，先看图**
+
+> 按 AGENTS.md 在本地做第 02 号图。先给我看英文图和一句发现，再给代码、CSV 和复现命令。不要提交或上传。
+
+**已有可认领的 Issue，直接交付**
+
+> 按 AGENTS.md 帮我认领一个可做的图表 Issue。完成实验和测试后把英文图、代码和 CSV 一起推到任务分支，开一个 PR，把图放最上面。发我图、一句发现和 PR 链接，先不合并。
+
 ## 要解决的问题
 
 同一工况下，手里只有三个实测点，第四次该测哪个功率？我们将用高斯过程回归预测未测档的得分和不确定度，每轮只揭晓一个真实结果，再更新模型。最终要回答两个问题。

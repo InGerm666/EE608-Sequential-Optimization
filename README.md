@@ -12,6 +12,14 @@ We study that decision using 84 measured areas on one AISI 410 stainless steel p
 
 **Status** — Study design and input checks. The search algorithms, formal comparisons and final slides are pending. Exploratory results are excluded.
 
+## Start with a figure
+
+![Claim a figure issue, submit the plot with code and a CSV, then check the finding for the report.](docs/figure-workflow.png)
+
+[Copy a prompt for Codex or Claude Code](CONTRIBUTING.md#give-your-agent-one-task) · [Choose a figure](CONTRIBUTING.md#pick-a-question) · [Agent instructions](AGENTS.md)
+
+Each pull request opens with the plot and one finding. Use the included code, CSV and rerun command to check the evidence before adding the figure to the slides.
+
 ## Run the initial checks
 
 Use Python 3.12 from the repository root. The two input CSV files are included.

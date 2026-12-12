@@ -1,49 +1,41 @@
-# Working as a three-person team
+# One question, one figure, one pull request
 
-Use one shared repository and a separate clone for each contributor. Keep working clones outside folders that synchronize the same Git metadata between computers. Work on short branches named for a change, such as `feat/replay-one-query` or `docs/validation-slides`.
+![Claim an issue, submit the plot with the code and CSV, then check the evidence for the slide.](docs/figure-workflow.png)
 
-## Before the first change
+## Give your agent one task
 
-Each member should verify their own identity in their clone. GitHub CLI authentication and the author recorded in a commit are separate settings.
+Work in your own clone with your own GitHub account. Yi and Xinhai can each pick any available figure. Yingjie uses the reviewed plots to write the report.
 
-```bash
-git config --get user.name
-git config --get user.email
+**If a figure issue is open**, paste this into Codex or Claude Code.
+
+```text
+Read AGENTS.md. Claim one ready figure issue for me. Build and test the plot, then push a branch and open one PR with the English figure first, its code and source CSV. Show me the plot, one finding and the PR link. Leave it unmerged.
 ```
 
-If needed, set the values for this clone only. Replace the placeholders with your own name and a [GitHub-associated email or GitHub-provided noreply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
+For a specific issue, replace “one ready figure issue” with its GitHub issue number. Figure numbers and issue numbers are independent.
 
-```bash
-git config --local user.name "YOUR NAME"
-git config --local user.email "YOUR GITHUB COMMIT EMAIL"
-git var GIT_AUTHOR_IDENT
+**If the queue is empty**, agree on a figure number in the group chat. Change 02 below to that number.
+
+```text
+Read AGENTS.md. Build Figure 02 from final/README.md locally. Show me the English plot, one finding, code, CSV and rerun command. Do not assign, post, commit or push anything.
 ```
 
-## One reviewable change at a time
+## Pick a question
 
-1. Agree on the question and how to verify the answer. Use an issue for shared decisions, dependencies or experiments that need discussion.
-2. Start from an updated `main`. Commit your own work with a short English description. Stage selected files and check `git diff --cached` first.
-3. Open a pull request (PR) with the change, the check you ran and its outcome. Link the issue when one exists. For joint work, say who implemented, checked or reproduced which part.
-4. Ask a teammate to reproduce the smallest relevant example. Record any discrepancy and its resolution in the PR. Prefer [a merge commit](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github) when preserving individual commits on `main` matters.
-5. Link the merged change to the relevant figure, table or slide in the verification notes. Write the contributions slide from the completed work.
+[Unassigned issues](https://github.com/InGerm666/EE608-Sequential-Optimization/issues?q=is%3Aissue%20is%3Aopen%20no%3Aassignee) · [Open pull requests](https://github.com/InGerm666/EE608-Sequential-Optimization/pulls) · [Figure specifications](final/README.md)
 
-For code or text genuinely written together, agree on names and addresses before using a [co-author trailer](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors). Credit review through the review record. If you adapt an existing prototype, document what was reused, what changed and how you checked it.
+If a question is missing, check for an existing issue or pull request first. Each link below opens a **draft** issue form. You decide whether to submit it.
 
-## Suggested first changes
-
-| Change | Shared responsibility | Review example |
+| Figure | Question | Draft |
 |---|---|---|
-| Define the scoring and comparison protocol | Yingjie coordinates with Yi and Xinhai | Check that a recommendation must correspond to a measured area and that both budget counts are defined |
-| Replay a single decision | Yi and Xinhai jointly | Start at 10.960, 12.795 and 14.630 W. Reveal only one result and demonstrate the model update |
-| Compare policies on the same histories | Yi and Xinhai jointly | Change hidden scores while holding visible data and any random seed fixed. Verify that the next choice stays the same |
-| Run the comparisons and prepare figures | Yi and Xinhai jointly | Reproduce a figure from its source table and compare the same starts across methods |
-| Integrate the evidence and submit | Yingjie, with team review | Trace a claim back to its run, table, figure and code revision. Check slide limits and repository access |
+| 01 · Response | Where does increasing power stop helping? | [Draft 01](https://github.com/InGerm666/EE608-Sequential-Optimization/issues/new?template=task.md&title=Figure%2001%20-%20Measured%20response%20across%20six%20conditions) |
+| 02 · Starts | How do three starting powers change the prediction? | [Draft 02](https://github.com/InGerm666/EE608-Sequential-Optimization/issues/new?template=task.md&title=Figure%2002%20-%20Starting%20powers%20and%20GP%20predictions) |
+| 03 · Selection | Why did the policy choose the fourth power? | [Draft 03](https://github.com/InGerm666/EE608-Sequential-Optimization/issues/new?template=task.md&title=Figure%2003%20-%20Choosing%20the%20fourth%20power) |
+| 04 · Update | How does the new measurement change the fifth choice? | [Draft 04](https://github.com/InGerm666/EE608-Sequential-Optimization/issues/new?template=task.md&title=Figure%2004%20-%20Updating%20the%20model%20after%20one%20query) |
+| 05 · Convergence | How many trials does each policy need? | [Draft 05](https://github.com/InGerm666/EE608-Sequential-Optimization/issues/new?template=task.md&title=Figure%2005%20-%20Hit%20rate%20and%20quality%20gap%20by%20budget) |
+| 06 · Interpolation | Does interpolating once before trial four save trials? | [Draft 06](https://github.com/InGerm666/EE608-Sequential-Optimization/issues/new?template=task.md&title=Figure%2006%20-%20One-time%20interpolation%20before%20trial%20four) |
+| 07 · Sensitivity | Which conclusions change with the model settings? | [Draft 07](https://github.com/InGerm666/EE608-Sequential-Optimization/issues/new?template=task.md&title=Figure%2007%20-%20Sensitivity%20to%20model%20settings) |
 
-The order reflects dependencies. The two algorithm contributors can switch who writes and who checks each change. There is no quota for commits or PRs.
+## Review the picture
 
-## Repository conventions
-
-- Use English for the main documentation, identifiers, code comments, commit subjects, issues, PRs, figure labels, tables and slides. The `*.zh-CN.md` files are team references. Keep them aligned when the protocol changes.
-- Commit reproducible code, public inputs and selected outputs. Keep exploratory runs, local archives, private research data, conversations and credentials out of Git.
-- Run `python -m pytest -q` before proposing code changes. Keep the test suite fast enough to run on every PR. Record batch commands and configurations separately.
-- For a private repository, check that the instructor can open the code link before submission. Agree on a review practice even if branch protection is unavailable.
+Open the PR. Can you tell what changed, by how much and under which conditions? Reproduce one plotted number from the CSV and check that the tests pass. Request a correction if needed. After review, merge and use the verified figure in the slides. A short caption and one limitation are enough for this handoff.
