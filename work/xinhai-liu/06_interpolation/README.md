@@ -1,7 +1,8 @@
-# 06 · 插值能否节省实验次数
+# 06 | Does interpolation reduce the trial count?
 
-[任务与检查项](../../../prompts/06_interpolation.md)
+[Figure requirements](../../../prompts/06_interpolation.md)
 
-- [ ] 对相同工况、相同起点分别运行普通 GP-LCB 和插值版。
-- [ ] 只在第 4 次实验前，用三个实测点在其范围内做半网格线性插值。虚拟点降权并冻结，不计入实验、命中或推荐。
-- [ ] 画一条示例路径，按工况统计更快、持平、更慢的组数，核对三者之和等于起点数。
+- [ ] Pair each baseline GP-LCB run with an interpolation run using the same condition and starting triple.
+- [ ] Before trial 4, linearly interpolate at half-grid points within the range of the three measured powers. Give virtual observations less weight and keep them fixed thereafter.
+- [ ] Exclude virtual observations from trial counts, hits, and recommendations.
+- [ ] Plot one example path. For each condition, count faster, tied, and slower runs and verify that the counts sum to the number of starting triples.

@@ -1,7 +1,8 @@
-# 07 · 敏感性分析
+# 07 | Which settings affect the conclusions?
 
-[任务与检查项](../../../prompts/07_sensitivity.md)
+[Figure requirements](../../../prompts/07_sensitivity.md)
 
-- [ ] 固定图 05、06 的默认设置，每次只改一项。记录插值权重的取值及含义。
-- [ ] 分别测试 κ ∈ {0, 1, 2, 4}、长度尺度 ∈ {1, 2, 4} 个网格步长、插值权重和 λ ∈ {0, 0.5, 1, 2}。
-- [ ] 按工况记录首次达到 90% 命中率的追加实验次数。改变 λ 时重新评分并标注最优功率是否改变，保留简单方法获胜的结果。
+- [ ] Use the defaults from Figures 05 and 06 and vary one parameter at a time.
+- [ ] Test LCB kappa values of 0, 1, 2, and 4, GP length scales of 1, 2, and 4 grid steps, and score weights of 0, 0.5, 1, and 2. Document how each interpolation weight affects the GP fit.
+- [ ] For each condition, report the smallest number of additional trials needed to reach a 90% hit rate. Include cases where a simple policy wins.
+- [ ] Recompute scores for each score weight and flag any change in the best measured power.

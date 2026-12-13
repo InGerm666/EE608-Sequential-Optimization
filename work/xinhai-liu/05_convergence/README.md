@@ -1,7 +1,9 @@
-# 05 · 收敛速度
+# 05 | How many trials does each policy need?
 
-[任务与检查项](../../../prompts/05_convergence.md)
+[Figure requirements](../../../prompts/05_convergence.md)
 
-- [ ] 运行 starts.py，确认六个工况共用 364 组起始功率。输出的每行是一组起点，每个工况都要重放全部行。
-- [ ] 先跑 40 kHz、125 µm，再扩展到全部工况。比较最高功率优先、自适应二分、GP-Mean、GP-LCB、EI、两步前瞻 EI。
-- [ ] 每条路径只向策略提供已测分数。路径确定后，计算追加 0–11 次实验时的命中率与平均相对差距，标出 90% 命中率。
+- [x] Verify that all six conditions share the same power grid and generate the 364 starting triples.
+- [ ] Run all triples for 40 kHz and 125 micrometers first, then repeat for the remaining five conditions.
+- [ ] Compare highest-power-first, adaptive bisection, GP-Mean, GP-LCB, EI, and two-step lookahead EI on identical starts and budgets.
+- [ ] Give each policy access only to scores it has queried. Evaluate hits after fixing each search path.
+- [ ] Plot hit rate and mean relative quality gap over 0 to 11 additional trials. Mark the 90% hit-rate threshold.
