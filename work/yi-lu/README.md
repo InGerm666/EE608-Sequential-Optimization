@@ -7,8 +7,10 @@ Large batch outputs go in `out/`, which Git ignores. Run every script from the r
 | File | What it does |
 |---|---|
 | [fig01_response.py](fig01_response.py) | Figure 01 draft. Score J against power for all six conditions, with bootstrap P(best). Writes `out/01_response.png`, `.svg` and `.csv` |
+| [fig02_starts.py](fig02_starts.py) | Figure 02 draft. GP fitted to three starting measurements for three starts, with the GP-LCB next choice. Writes `out/02_starts.*` |
 | [score_robustness.py](score_robustness.py) | Best power under other scoring rules and roughness bands, and bootstrap P(best) per condition |
 | [method_scan.py](method_scan.py) | Preview for figure 05. Replays ten search policies from all 364 starts in each condition, with a no-peek check |
+| [compare_local_bo.py](compare_local_bo.py) | Head-to-head with Yingjie's local Bayesian optimization: local or global search, with or without her noise model |
 
 ## Figure 01: two ways to name the best power
 
@@ -25,6 +27,31 @@ Scoring choices (`score_robustness.py`):
 
 - The main case keeps 21.970 W for every lambda tested (0, 0.5, 1, 2), for RMS, max reading and mean + SE, and in the 2.5-5 and 10-20 µm bands. Only the median moves it to 20.135 W.
 - At 40 kHz, 200 µm and 80 kHz, 125 µm, lambda = 0 changes the best power, and so does the 10-20 µm band. Figure 07 should report this.
+
+## Figure 02: what three starts do to the GP
+
+- Low-power cluster (10.960, 12.795, 14.630 W): away from the data the GP returns to the mean of the three scores, 54.28 nm, with SD 18.88 nm. GP-LCB picks the far end, 32.980 W. Between 23.8 and 33.0 W its criterion differs by at most 0.03 nm, so tiny numerical differences decide.
+- Widely spread (9.125, 20.135, 32.980 W): GP-LCB picks 16.465 W. The ±2 SD band falls below J = 0, which a Gaussian model allows but roughness cannot do.
+- High-power cluster (29.310, 31.145, 32.980 W): the three scores differ by 4 nm, so standardizing with them makes the GP claim ±4 nm everywhere. The true scores below 25 W are up to 90 nm lower. GP-LCB picks 25.640 W, next to the data.
+- Lesson: with three points, standardization sets the prior scale. Similar starting scores give an overconfident model.
+
+Checks: only three measured points are used and drawn; every next choice is one of the 11 untested powers; panels share axes; changing every hidden score leaves each choice unchanged. Three independent GP implementations (`fig02_starts.py`, `method_scan.py`, Yingjie's `local_core.gpr` without noise) pick the same powers.
+
+## Local vs global search (compare_local_bo.py)
+
+The script first reproduces `work/yingjie-ma/results/hits.csv` exactly (61, 133, 195, 228, 231 hits out of 231). All rules below use GP-LCB with kappa = 2 and the same GP.
+
+| Rule | Main case, all 286 misses, hit by 8 trials | Six conditions, mean hit by 8 trials | Mean gap after 8 trials |
+|---|---:|---:|---:|
+| A. Local + jackknife noise (Yingjie) | 81% | 38% | 42.4% |
+| B. Local, no noise | 81% | 37% | 42.6% |
+| C. Global + jackknife noise | 100% | 98% | 0.2% |
+| D. Global, no noise (Yi) | 99% | 94% | 0.7% |
+
+- Inside the starting interval, local search is faster: 84-87% of bracketing main-case starts hit by 6 trials, against 52-56% for global search.
+- It can never test outside the interval, nor either end of the grid. In five of six conditions the best power sits at or near the top power, so 42-100% of initial misses can never succeed.
+- The jackknife noise model helps global search, most on the jagged 40 kHz, 200 µm curve (94% against 79% by 8 trials).
+- Proposal: global search with the jackknife noise model (rule C).
 
 ## Settings used in method_scan.py (to align with Xinhai)
 
