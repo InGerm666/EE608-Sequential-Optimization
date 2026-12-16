@@ -1,5 +1,11 @@
 # Yingjie Ma · Local power search
 
+[Team slide plan and evidence](REPORT_PLAN.md) · [Figure 04](results/04_update.png) · [Figure 04 data](results/04_update.csv)
+
+Run `python work/yingjie-ma/plot_update.py` to recreate Figure 04 in `out/slides/`. This example searches all 14 powers. The local example below uses a different starting triple.
+
+The `stopping/`, `continuous/` and `smoothing/` directories contain exploratory studies. The separate `search.py` heuristic compares power and frequency at a fixed spot size. Its scores do not enter the six-policy comparison.
+
 [Model and feasibility analysis](LOCAL_BO.md) · [Trial history](results/trace.csv) · [Hit rates](results/hits.csv)
 
 At 40 kHz with a 125 µm spot, the best recorded power was **21.970 W**. The example reached it on trial 4. After trial 5 the fitted curve predicted **21.265 W**, which has no measurement in this dataset.
