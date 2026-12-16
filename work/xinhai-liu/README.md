@@ -1,5 +1,29 @@
 # Xinhai Liu | Sequential optimization experiments
 
+## Measured scores
+
+[Processed scores](01_data_processing/processed_scores.csv) contains one row per field.
+Rebuild it from the [two input tables](../../data/README.md) from the repository root.
+
+```bash
+python work/xinhai-liu/01_data_processing/build_scores.py
+```
+
+The script joins the tables by `field` and converts valid `Sa_5_10_um` heights to nm.
+It checks all 588 scan IDs and counts 558 valid readings across 84 areas.
+For example, field 45 has six valid scans. Its mean of 39.5162 nm and sample
+SD of 5.0001 nm give a score of 44.5163 nm.
+
+- `n_readings` counts valid scans within one area. Each area costs one trial.
+- `score_nm` is the mean plus the sample SD at the default weight of 1.
+- `jackknife_se_nm` estimates the standard error of that score by leaving
+  out one valid scan at a time. Recompute it from the scans if the weight changes.
+
+Keep this full table with the replay evaluator. Only reveal a queried score
+and its error to the search policy. Determine hits after fixing the search path.
+
+## Starting triples
+
 All six conditions share the same 14 power settings. Choosing three distinct powers gives 364 starting triples per condition.
 
 Run the following command from the repository root to generate the triples.
