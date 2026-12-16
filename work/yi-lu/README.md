@@ -8,6 +8,7 @@ Large batch outputs go in `out/`, which Git ignores. Run every script from the r
 |---|---|
 | [fig01_response.py](fig01_response.py) | Figure 01 draft. Score J against power for all six conditions, with bootstrap P(best). Writes `out/01_response.png`, `.svg` and `.csv` |
 | [fig02_starts.py](fig02_starts.py) | Figure 02 draft. GP fitted to three starting measurements for three starts, with the GP-LCB next choice. Writes `out/02_starts.*` |
+| [fig03_selection.py](fig03_selection.py) | Figure 03 draft. GP mean, GP SD, and GP-Mean, GP-LCB and EI values for the 11 untested powers after the low-power start. Writes `out/03_selection.*` |
 | [score_robustness.py](score_robustness.py) | Best power under other scoring rules and roughness bands, and bootstrap P(best) per condition |
 | [method_scan.py](method_scan.py) | Preview for figure 05. Replays ten search policies from all 364 starts in each condition, with a no-peek check |
 | [compare_local_bo.py](compare_local_bo.py) | Head-to-head with Yingjie's local Bayesian optimization: local or global search, with or without her noise model |
@@ -41,6 +42,21 @@ Decided on 2026-12-15 after the comparison below: global search over all unteste
 - The earlier noise-free draft (rule D) picked 32.980, 16.465 and 25.640 W.
 
 Checks: only three measured points are used and drawn; every next choice is one of the 11 untested powers; panels share axes; changing every hidden score and error leaves each choice unchanged. Scores and errors match Yingjie's `load_sweep` exactly, and her `local_core.gpr` gives the same criterion to within 1e-13 nm and the same three choices.
+
+## Figure 03: why test this power next? (rule C GP)
+
+Start 10.960 / 12.795 / 14.630 W. One GP, three rules, three different picks for trial 4:
+
+| Rule | Direction | Pick | Value at pick | Why there |
+|---|---|---|---:|---|
+| GP-Mean | minimise mu | 16.465 W | 40.60 nm | Lowest predicted score, right next to the best start. No credit for uncertainty |
+| EI | maximise expected improvement over 37.63 nm | 18.300 W | 2.90 nm | Balances a low mean against a wide SD; EI is near zero where the GP is sure |
+| GP-LCB, kappa = 2 | minimise mu - 2 sd | 20.135 W | 14.07 nm | Gives most weight to uncertainty, so it moves furthest from the data |
+
+- The ordering GP-Mean < EI < GP-LCB in distance from the data is the exploitation-exploration trade-off in one picture.
+- Known only afterwards (printed, not drawn): the picks score 36.02, 51.93 and 25.83 nm. EI's pick happens to land on a noisy, poor area (± 11.06 nm). One step says nothing about which rule is better; figure 05 compares them over all 364 starts.
+
+Checks: every value is written to the CSV while only the three starts are revealed (the script's `Lab` logs every reveal); each pick matches the min or max of its own CSV column; the CSV holds the 11 untested powers only; changing every hidden score and error leaves the CSV unchanged. By hand: the EI incumbent 37.6335 nm equals mean + SD of the seven raw readings of field 46 (14.630 W), and EI at 18.300 W recomputed from the CSV's mu and sd gives 2.9044 nm. Yingjie's `gpr` reproduces mu and sd to within 5e-5 nm, and `compare_local_bo.py`'s rule C and EI pick the same powers.
 
 ## Local vs global search (compare_local_bo.py)
 
