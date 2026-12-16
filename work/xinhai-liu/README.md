@@ -22,6 +22,15 @@ SD of 5.0001 nm give a score of 44.5163 nm.
 Keep this full table with the replay evaluator. Only reveal a queried score
 and its error to the search policy. Determine hits after fixing the search path.
 
+## Check the six measured sweeps
+
+Run `python work/xinhai-liu/01_data_processing/plot_scores.py` after building the CSV.
+Each diamond marks the lowest measured score among the 14 powers in that condition.
+The connecting lines only guide the eye. The main case minimum is field 50 at
+21.970 W, with a score of 25.0373 nm.
+
+![Measured scores and within-area spread for six conditions](01_data_processing/measured_response.png)
+
 ## Starting triples
 
 All six conditions share the same 14 power settings. Choosing three distinct powers gives 364 starting triples per condition.
