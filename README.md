@@ -40,7 +40,7 @@ The score adds the mean and sample standard deviation of the 5–10 µm band rou
 | When is the optimum reachable? | [Local and global results](work/xinhai-liu/08_local_global/08_local_global.csv) · [Feasibility](work/yingjie-ma/check_feasibility.py) |
 | How were the results verified? | [Checks and calculations](work/yingjie-ma/report/facts.py) · [Numerical results](work/yingjie-ma/report/facts.json) · [Deck source](work/yingjie-ma/deck/README.md) |
 
-The [original proposal](docs/project.md) and [figure specifications](prompts/README.md) document the planning stage. The [report guide](final/README.md) maps the final analysis to the slide sections.
+The [original proposal](docs/project.md) documents the planning stage. The [report guide](final/README.md) maps the final analysis to the slide sections.
 
 ## Data attribution
 

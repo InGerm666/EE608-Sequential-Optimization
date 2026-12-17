@@ -28,6 +28,6 @@ EE 608 · Yi Lu、Yingjie Ma、Xinhai Liu
 
 ## 怎么协作
 
-[原始项目书](docs/project.zh-CN.md)与[出图要求](prompts/README.md)保留研究设计过程。组员在各自的工作目录中维护实验代码，正式报告见本页顶部。[协作说明](AGENTS.md)记录分工与提交流程。
+[原始项目书](docs/project.zh-CN.md)保留研究设计过程。组员在各自的工作目录中维护实验代码，正式报告见本页顶部。[协作说明](AGENTS.md)记录分工与提交流程。
 
 数据改编自 Andre Temmler (2020)，[Mendeley Data V1](https://doi.org/10.17632/mk4jhv3h7k.1)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。
