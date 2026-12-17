@@ -1,6 +1,6 @@
 # Sequential Optimization of Laser Polishing Parameters under Experimental Budget Constraints
 
-Open **[the 20-page report](../../../final/slides/Yingjie_Ma-Project.pdf)**. The PDF bookmarks follow the EE 608 grading sections.
+Open **[the 20-slide deck](../../../final/slides/EE608_final_presentation.pdf)** ([editable PowerPoint](../../../final/slides/EE608_final_presentation.pptx)). The slides follow the EE 608 grading sections.
 
 ## Main result
 
@@ -28,9 +28,9 @@ For the 40 kHz, 125 µm sweep, GP-LCB hit the optimum in 363 of 364 starts. Excl
 
 ## Build the PDF
 
-From the repository root run `python3 final/slides/build.py`. The preview appears in this folder. The build uses Tectonic, system fonts Arial and Georgia, the bundled Lete Sans Math font and the vector figures in `figs/`. Use `--offline` with an existing Tectonic cache.
+The final deck is now the editable PowerPoint in `final/slides/`, generated from [`../deck/`](../deck/README.md). See that README to rebuild it.
 
-Edit all 20 pages in [Yingjie_Ma-Project.tex](Yingjie_Ma-Project.tex). Run `python3 final/slides/build.py --publish` to update the PDF in `final/slides/`.
+[Yingjie_Ma-Project.tex](Yingjie_Ma-Project.tex) is the earlier LaTeX version of the same 20 pages, kept for reference. It builds with Tectonic (`tectonic Yingjie_Ma-Project.tex` in this folder). `figs.py` still draws the figures that the deck restyles.
 
 ## Reproduce the analysis
 

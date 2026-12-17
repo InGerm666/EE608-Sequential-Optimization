@@ -2,7 +2,7 @@
 
 EE 608 · Yi Lu、Yingjie Ma、Xinhai Liu
 
-**[阅读 20 页英文报告](final/slides/Yingjie_Ma-Project.pdf)** · [策略对比表](work/xinhai-liu/09_performance/09_performance.csv) · [复现步骤](work/yingjie-ma/report/README.md) · [English](README.md)
+**[阅读 20 页英文报告](final/slides/EE608_final_presentation.pdf)** · [可编辑 PowerPoint](final/slides/EE608_final_presentation.pptx) · [策略对比表](work/xinhai-liu/09_performance/09_performance.csv) · [复现步骤](work/yingjie-ma/report/README.md) · [English](README.md)
 
 每次实验都要抛光并扫描一块新区域。已经测了三个功率后，下一次选在哪里？我们在六个工况下分别枚举 364 种三点开局，比较六种策略需要多少次实验才能找到该工况下得分最低的实测功率。
 

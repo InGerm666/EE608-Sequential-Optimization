@@ -1,6 +1,6 @@
 # When can the search stop?
 
-> **Exploratory model.** This study uses a small diagonal regularizer alone. The [final benchmark](../../../final/slides/Yingjie_Ma-Project.pdf) also uses the jackknife error of each score, which changes the trial sequence. Paths under `../out/` refer to files generated locally by the command below.
+> **Exploratory model.** This study uses a small diagonal regularizer alone. The [final benchmark](../../../final/slides/EE608_final_presentation.pdf) also uses the jackknife error of each score, which changes the trial sequence. Paths under `../out/` refer to files generated locally by the command below.
 
 EE 608 · Yingjie Ma · Exploratory work, 14 December 2026
 
