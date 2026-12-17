@@ -5,22 +5,115 @@ from style import b, it, sub
 K = "Proposed solution"
 
 
-def build(prs):
-    # 5 Feasible decisions
+def _dot(s, cx, cy, d, fill, line, name):
+    """Circle centred at (cx, cy), diameter d inches; fill/line are hex or None."""
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.util import Inches, Pt
+    o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - d / 2), Inches(cy - d / 2), Inches(d), Inches(d))
+    o.name = name
+    o.shadow.inherit = False
+    if fill:
+        o.fill.solid()
+        o.fill.fore_color.rgb = S.rgb(fill)
+    else:
+        o.fill.background()
+    if line:
+        o.line.color.rgb = S.rgb(line)
+        o.line.width = Pt(1.5)
+    else:
+        o.line.fill.background()
+    return o
+
+
+def feasible_set(prs):
+    """Slide 5: the decision, its feasible set, existence and reachability, with the worked example."""
+    from pptx.enum.text import PP_ALIGN
+    from pptx.util import Inches, Pt
+
     s = S.new_slide(prs)
-    S.header(s, K, "Three starts leave 11 feasible powers for trial 4")
-    S.column(s, 0.60, 1.75, 5.6, "01   Initial measurements, 40 kHz, 125 µm")
-    S.table(s, 0.60, 2.45, [1.4, 2.1, 2.1],
-            [["Trial", "Power (W)", "Score (nm)"],
-             ["1", "10.960", "80.68"], ["2", "12.795", "44.52"], ["3", "14.630", "37.63"]],
-            size=18, highlight={(3, 2)}, row_h=0.55)
-    S.column(s, 7.00, 1.75, 5.73, "02   Feasible set")
-    S.text(s, 7.00, 2.45, 5.73, 2.4,
-           [["11 untested powers remain. The set is finite, so a minimum exists."],
-            ["The response is not convex, so we enumerate every candidate."]],
-           size=18, after=14, name="Body")
-    S.key_line(s, 5.45, 0.9, "No convexity to exploit: compare all 11 candidates directly.", size=22)
-    S.footnote(s, "Worked example: 40 kHz, 125 µm. Scores are the roughness-plus-spread score J (nm).")
+    S.header(s, K, "The feasible set decides what the search can find")
+    M = {"font": "Cambria", "italic": True}
+
+    def m(t, **k):
+        return (t, {**M, **k})
+
+    def ms(t):
+        return (t, {**M, "sub": True})
+
+    # ---- left: definitions and propositions
+    S.column(s, 0.60, 1.70, 6.25, "01   Decision", 1)
+    S.text(s, 0.60, 2.15, 6.25, 1.55, [
+        ["Grid  ", m("P"), " = { ", m("p"), ms("i"), " = 9.125 + 1.835", m("i"), " W :  ", m("i"), " = 0, …, 13 }"],
+        ["Next trial  ", m("p"), ms("t+1"), " = argmin", (" p ∈ F", {"italic": True, "sub": True}), ("t", {"italic": True, "sub": True}), "  ", m("a"), ms("t"),
+         "(", m("p"), ")"],
+        ["Recommend  ", m("p̂"), ms("B"), " = argmin", (" p ∈ S", {"italic": True, "sub": True}), ("B", {"italic": True, "sub": True}), "  ", m("J"), "(", m("p"),
+         ")   ⇒   hit ⟺ ", m("p"), ("*", {"sup": True}), " ∈ ", m("S"), ms("B")],
+        [b("Global ", color=S.GOLD), m("F"), ms("t"), " = ", m("P"), " \\ ", m("S"), ms("t"), "      ",
+         b("Local ", color=S.CORAL), m("F"), ms("t"), " = { ", m("p"), " ∈ ", m("P"), " \\ ", m("S"), ms("t"),
+         " :  min ", m("S"), ms("3"), " ≤ ", m("p"), " ≤ max ", m("S"), ms("3"), " }"],
+    ], size=15, after=5, name="Definitions")
+    S.column(s, 0.60, 3.85, 6.25, "02   Two propositions", 2)
+    S.text(s, 0.60, 4.30, 6.25, 1.65, [
+        [b("Existence. "), m("F"), ms("t"), " is finite and nonempty for ", m("t"),
+         " < 14, so the argmin exists. Enumerating it is exact; no convexity is needed."],
+        [b("Reachability. "), "If ", m("p"), ("*", {"sup": True}), " lies outside [min ", m("S"), ms("3"), ", max ",
+         m("S"), ms("3"), "], local search never tests it: no budget ", m("B"), " and no rule can hit. ",
+         ("Proof: ", {"italic": True, "color": S.MUTED}),
+         (m("S")[0], {**M, "color": S.MUTED}), ("3", {**M, "sub": True, "color": S.MUTED}),
+         (" and every local ", {"color": S.MUTED}), ("F", {**M, "color": S.MUTED}),
+         ("t", {**M, "sub": True, "color": S.MUTED}),
+         (" stay inside the interval, so ", {"color": S.MUTED}), ("S", {**M, "color": S.MUTED}),
+         ("B", {**M, "sub": True, "color": S.MUTED}), (" does too. ∎", {"color": S.MUTED})],
+    ], size=15, after=7, name="Propositions")
+
+    # ---- right: the worked example on a number line
+    x0, y_line, step = 7.40, 2.75, 0.395
+    S.column(s, 7.20, 1.70, 5.53, "03   Evidence at 40 kHz, 125 µm", 3)
+    S.rect(s, x0, y_line - 0.005, 13 * step, 0.01, S.RULE, "Power axis")
+    tested, best = {1, 2, 3}, 7
+    # starting interval box
+    box = S.rect(s, x0 + 1 * step - 0.17, y_line - 0.22, 2 * step + 0.34, 0.44, S.BG, "Starting interval")
+    box.fill.background()
+    box.line.color.rgb = S.rgb(S.CORAL)
+    box.line.width = Pt(1.25)
+    for i in range(14):
+        cx = x0 + i * step
+        if i in tested:
+            _dot(s, cx, y_line, 0.18, S.TEXT, None, f"Tested {i}")
+        elif i == best:
+            _dot(s, cx, y_line, 0.26, S.GOLD, None, "Best power")
+        else:
+            _dot(s, cx, y_line, 0.16, S.BG, S.GOLD, f"Feasible {i}")
+    S.text(s, x0 - 0.30, y_line + 0.24, 0.6, 0.25, "9.1", size=11, color=S.MUTED, align=PP_ALIGN.CENTER, name="Axis min")
+    S.text(s, x0 + 13 * step - 0.30, y_line + 0.24, 0.6, 0.25, "33.0 W", size=11, color=S.MUTED,
+           align=PP_ALIGN.CENTER, name="Axis max")
+    S.text(s, x0 + 1.2, y_line + 0.24, 3.0, 0.25, "● tested    ○ untested, feasible", size=11, color=S.MUTED,
+           align=PP_ALIGN.CENTER, name="Legend")
+    S.text(s, x0 + 2 * step - 1.0, y_line - 0.55, 2.0, 0.28, "start interval", size=12, color=S.CORAL,
+           align=PP_ALIGN.CENTER, name="Interval label")
+    S.text(s, x0 + best * step - 1.0, y_line - 0.58, 2.0, 0.28, [[m("p"), ("*", {"sup": True}), " = 21.970 W"]],
+           size=13, color=S.GOLD, bold=True, align=PP_ALIGN.CENTER, name="Best label")
+    S.text(s, 7.20, 3.25, 5.53, 0.95, [
+        [b("Global ", color=S.GOLD), m("F"), ms("3"), ": 11 untested powers, including ", m("p"), ("*", {"sup": True}), "."],
+        [b("Local ", color=S.CORAL), m("F"), ms("3"), " = ∅: stuck at 37.63 nm (best is 25.04 nm)."],
+    ], size=15, after=4, name="Example sets")
+    S.column(s, 7.20, 4.30, 5.53, "04   Across all 2,184 starts", 4)
+    S.table(s, 7.20, 4.72, [3.93, 1.60], [
+        ("Starts where p* lies outside the start interval", "Starts"),
+        ("All such starts", "1,067"),
+        ("Local search hits by trial 8", "0"),
+        ("Global search hits by trial 8", "1,046"),
+    ], size=15, highlight={(3, 1)}, row_h=0.34, name="Reachability table")
+    S.key_line(s, 6.22, 0.55, "Fix the search range before choosing the rule; the rule only orders the feasible set.",
+               size=19)
+    S.footnote(s, [m("a", color=S.MUTED), ms("t"), (": the rule's acquisition score, e.g. GP-LCB ", {}),
+                   ("μ", {**M, "color": S.MUTED}), ("t", {**M, "sub": True}), (" − 2", {}),
+                   ("σ", {**M, "color": S.MUTED}), ("t", {**M, "sub": True}),
+                   (". Counts: work/xinhai-liu/08_local_global/08_local_global.csv.", {})])
+
+
+def build(prs):
+    feasible_set(prs)
 
     # 6 Regression
     s = S.new_slide(prs)
