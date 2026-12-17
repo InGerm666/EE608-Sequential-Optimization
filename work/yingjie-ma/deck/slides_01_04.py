@@ -33,8 +33,8 @@ def contributions(prs):
          "Mapped how the score responds to power. Showed how three starts shape the model and which power each rule picks next."),
         ("02   Yingjie Ma", "Feasibility and the report",
          "Showed which optima stay reachable inside the starting range. Integrated the results and wrote the report."),
-        ("03   Xinhai Liu", "The benchmark",
-         "Built the score tables and the replay. Benchmarked six rules on 2,184 starts and varied the model settings."),
+        ("03   Xinhai Liu", "Experimental evaluation",
+         "Scored 84 areas and compared six policies across 2,184 starts. Tested how GP settings affected the number of trials needed for a 90% hit rate."),
     ]
     for i, (label, role, body) in enumerate(people):
         x = LEFT + i * 4.18
