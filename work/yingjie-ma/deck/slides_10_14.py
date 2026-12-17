@@ -63,57 +63,57 @@ def replay(prs):
 
 def pooled(prs):
     s = S.new_slide(prs)
-    S.header(s, K, "Pooled hit rate H(B) of the six policies over 2,184 starts")
+    S.header(s, K, "Five policies reach 90% overall after eight trials")
     S.picture(s, "f12_convergence", 0.60, 1.70, w=6.95)
-    S.column(s, 7.85, 1.70, 4.88, "01   Hits at B = 7 and B = 8", 1)
+    S.column(s, 7.85, 1.70, 4.88, "01   Hit rates across 2,184 starts", 1)
     S.table(s, 7.85, 2.12, [1.95, 0.95, 0.95, 1.03], [
         ["Policy", "B = 7", "B = 8", "B₉₀"],
-        ["GP-LCB", "1,948", "2,151", "8"],
-        ["EI", "1,807", "2,033", "8"],
-        ["Descending power", "1,918", "2,023", "8"],
-        ["Bisection", "1,825", "2,021", "8"],
-        ["Two-step EI", "1,816", "1,997", "8"],
-        ["GP-Mean", "1,691", "1,909", "9"],
+        ["GP-LCB", "89.19%", "98.49%", "8"],
+        ["EI", "82.74%", "93.09%", "8"],
+        ["Descending power", "87.82%", "92.63%", "8"],
+        ["Bisection", "83.56%", "92.54%", "8"],
+        ["Two-step EI", "83.15%", "91.44%", "8"],
+        ["GP-Mean", "77.43%", "87.41%", "9"],
     ], size=15, highlight={(1, 0), (1, 2)}, row_h=0.40, name="Pooled table")
-    S.text(s, 7.85, 5.05, 4.88, 0.50, "90% pooled = 1,966 hits.", size=13, color=S.MUTED, name="Target note")
-    S.result(s, 6.05, 0.70, ["The minimum budget with ", m("H"), " ≥ 0.90 pooled is ", m("B"), " = 8 (five policies; "
-                             "GP-Mean needs 9). At ", m("B"), " = 8 GP-LCB has 2,151 hits (98.49%); at ", m("B"),
-                             " = 7 it has 1,948 (89.19%)."], size=16)
-    S.footnote(s, "Source: work/xinhai-liu/09_performance/09_performance.csv. B counts total trials, the three starts included.")
+    S.text(s, 7.85, 5.05, 4.88, 0.50, "B₉₀ is the first trial count to reach a 90% hit rate.",
+           size=13, color=S.MUTED, name="Target note")
+    # Trial eight adds 203 hits. The gap averages 11.59% over the 33 misses alone.
+    S.result(s, 6.05, 0.70, "GP-LCB found the best measured power in 2,151 of 2,184 runs. Testing 8 of 14 powers "
+             "cut the trial count by 42.9%. The best score found averaged 0.175% above the measured minimum.", size=16)
+    S.footnote(s, "EE 608 convergence and performance results (Figures 05 and 09). Each run starts with three powers. "
+               "The score gap is relative to each condition’s minimum.")
 
 
 def by_condition(prs):
     s = S.new_slide(prs)
-    S.header(s, K, "Hit rate at B = 8 in each of the six conditions")
+    S.header(s, K, "Only GP-LCB clears 90% in all six conditions by trial 8")
     S.picture(s, "f13_heat", 0.60, 1.75, w=7.90)
-    S.column(s, 8.85, 1.70, 3.88, "01   Worst condition at B = 8", 1)
+    S.column(s, 8.85, 1.70, 3.88, "01   Reliability at eight trials", 1)
+    # All 161 misses for descending power occur in the 40 kHz, 125 µm sweep.
     S.table(s, 8.85, 2.12, [1.80, 1.00, 1.08], [
-        ["Policy", "Worst %", "B₉₀ all"],
-        ["GP-LCB", "95.6", "8"],
-        ["EI", "71.7", "9"],
-        ["Descending", "55.8", "9"],
-        ["Bisection", "87.1", "9"],
-        ["Two-step EI", "82.7", "10"],
-        ["GP-Mean", "78.3", "10"],
+        ["Policy", "Lowest", "≥90%"],
+        ["GP-LCB", "95.6%", "6/6"],
+        ["EI", "71.7%", "5/6"],
+        ["Descending", "55.8%", "5/6"],
+        ["Bisection", "87.1%", "5/6"],
+        ["Two-step EI", "82.7%", "4/6"],
+        ["GP-Mean", "78.3%", "3/6"],
     ], size=15, highlight={(1, 0), (1, 1), (1, 2)}, row_h=0.40, name="Worst table")
-    S.text(s, 8.85, 5.05, 3.88, 0.60, "B₉₀ all: smallest B with ≥ 90% in every condition.", size=13,
-           color=S.MUTED, name="B90 note")
-    S.result(s, 6.05, 0.70, ["Among the five policies with pooled ", m("B"), sup("90"), " = 8, GP-LCB has the highest worst-"
-                             "condition rate: ≥ 90% in all six conditions, minimum 95.6% (348/364) at 40 kHz, 200 µm."],
-             size=16)
-    S.footnote(s, "Source: 09_performance.csv and facts.json (hits8_by_sweep). Each cell: hits of 364 starts at B = 8.")
+    S.text(s, 8.85, 5.05, 3.88, 0.60, "The last column counts conditions with at least 328 hits in 364 starts.",
+           size=13, color=S.MUTED, name="B90 note")
+    S.result(s, 6.05, 0.70, "Descending power reached 92.63% overall but only 55.8% at 40 kHz and 125 µm. "
+             "We favor GP-LCB because its lowest hit rate was 95.6% (348 of 364 starts at 40 kHz and 200 µm).", size=16)
+    S.footnote(s, "EE 608 replay results, Figures 05 and 09. Each heatmap cell shows the hit rate for one policy "
+               "and one condition at eight total trials.")
 
 
 def sensitivity(prs):
     s = S.new_slide(prs)
-    S.header(s, K, "Sensitivity of GP-LCB to κ, the length scale ℓ and the noise model")
+    S.header(s, K, "Doubling the GP length scale improves the pooled hit rate")
     S.picture(s, "f14_knobs", 0.60, 1.75, w=6.40, crop_right=0.36)
     S.text(s, 0.60, 4.40, 6.40, 1.40, [
-        [m("κ"), " weights the uncertainty in ", m("μ"), ms("t"), " − ", m("κ"), m("σ"), ms("t"), "; ", m("κ"),
-         " = 0 is GP-Mean."],
-        [m("ℓ"), " is the Matérn length scale in grid steps (1 step = 1.835 W)."],
-        ["Noise model: ", m("e"), ms("i"), sup("2"), "/", m("s"), sup("2"), " on the diagonal of ", m("A"),
-         ", or a 10", sup("−6"), " nugget only."],
+        "Higher κ favors uncertain powers. At eight trials, κ = 2 gave more hits than either extreme (κ = 0 or 4).",
+        "Using jackknife estimates of measurement noise raised the lowest hit rate from 83.2% to 95.6%.",
     ], size=14, after=4, name="Definitions")
     S.column(s, 7.30, 1.70, 5.43, "01   One setting changed at a time", 1)
     S.table(s, 7.30, 2.12, [2.30, 1.00, 1.05, 1.08], [
@@ -126,11 +126,11 @@ def sensitivity(prs):
         ["ℓ = 4 steps", "2,159", "7", "94.0"],
         ["No jackknife noise", "2,085", "8", "83.2"],
     ], size=14, highlight={(3, 0), (3, 1), (3, 2), (3, 3)}, row_h=0.40, name="Sensitivity table")
-    S.result(s, 6.00, 0.78, ["Removing the jackknife noise lowers hits at ", m("B"), " = 8 from 2,151 to 2,085. ", m("ℓ"),
-                             " = 4 steps gives pooled ", m("B"), sup("90"), " = 7 (2,046 hits at ", m("B"),
-                             " = 7), but it was selected on the same plate."], size=16)
-    S.footnote(s, "Source: facts.json (variants, noise_free_lcb). Figure: trials to reach 90%, pooled (filled) and in every "
-                  "condition (open).")
+    # Length 4 gains eight hits overall but loses 21 at 40 kHz and 125 µm.
+    S.result(s, 6.00, 0.78, "Increasing ℓ from 2 to 4 cut the pooled 90% budget from eight trials to seven. Both settings needed "
+             "eight trials to reach 90% in every condition. We retain ℓ = 2 for its higher minimum hit rate (95.6% vs. 94.0%).", size=16)
+    S.footnote(s, "EE 608 GP sensitivity results on one plate. Filled dots show the pooled budget and open circles show "
+               "the budget for all six conditions. One grid step equals 1.835 W.")
 
 
 def build(prs):
