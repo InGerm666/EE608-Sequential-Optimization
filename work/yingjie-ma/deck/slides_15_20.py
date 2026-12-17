@@ -125,10 +125,33 @@ def _essay(s, paragraphs, y=1.85, size=17):
 
 
 def limitations(prs):
-    """Slide 19: limitations as a short essay, in words only (text agreed with the team)."""
+    """Slide 19: the team's four conclusions and the limitations, on one page, in words only."""
     s = S.new_slide(prs)
-    S.header(s, "Major conclusions", "Limitations")
-    _essay(s, [
+    S.header(s, "Major conclusions", "Conclusions and limitations")
+    items = [
+        ("Intuition about the next trial can be turned into a computable criterion.",
+         "We express the practical judgment of which power to test next as a quantitative trade-off between the "
+         "model's prediction and its uncertainty, and use it as the selection criterion. Every choice then has a "
+         "theoretical basis, and replaying existing data can check whether the criterion itself is meaningful."),
+        ("Uncertainty should enter the selection criterion.",
+         "We include the model's prediction error for each untested power together with its predicted value, and "
+         "test the criterion on conditions whose optima lie at different positions. The resulting policy stays "
+         "stable across conditions and does not rely on assumptions about the shape of the response curve."),
+        ("The search range should be decided as part of the problem.",
+         "We write the powers allowed for testing as an explicit feasible set, and compare a full-range search with "
+         "a search confined to the range of the initial trials. This shows, before any algorithm is chosen, whether "
+         "the best power is reachable. A loss caused by the range cannot be recovered by the selection criterion."),
+        ("The number of trials should be fixed before the experiment.",
+         "We compare a fixed budget with a model-based stopping criterion on the same initial combinations. With "
+         "few samples the fixed budget is more reliable, because the model's confidence intervals do not yet "
+         "support a decision to stop early."),
+    ]
+    S.column(s, 0.60, 1.70, 6.50, "01   Conclusions", 1)
+    S.text(s, 0.60, 2.15, 6.50, 4.65,
+           [[(claim + " ", {"bold": True}), body] for claim, body in items],
+           size=12.5, after=9, name="Conclusions", spacing=1.05)
+    S.column(s, 7.45, 1.70, 5.28, "02   Limitations", 2)
+    S.text(s, 7.45, 2.15, 5.28, 4.65, [
         "Experimental data from the physical world are expensive, and we could not find a public data set complete "
         "enough to test this method fully. The steel-plate data used here are richer than our own FFF measurements, "
         "but they still contain measurements only at a limited set of discrete power levels. The best power "
@@ -140,7 +163,7 @@ def limitations(prs):
         "Finally, this study optimizes a single parameter, laser power, under fixed operating conditions, and has "
         "not been extended to several parameters at once. As the number of parameters grows, the number of points "
         "the algorithm needs to test rises quickly, beyond what real experiments can afford.",
-    ])
+    ], size=12.5, after=9, name="Limitations", spacing=1.05)
 
 
 def future(prs):
