@@ -30,7 +30,7 @@ For the 40 kHz, 125 µm sweep, GP-LCB hit the optimum in 363 of 364 starts. Excl
 
 From the repository root run `python3 final/slides/build.py`. The preview appears in this folder. The build uses Tectonic, system fonts Arial and Georgia, the bundled Lete Sans Math font and the vector figures in `figs/`. Use `--offline` with an existing Tectonic cache.
 
-The [review guide](../../../final/slides/README.md) covers the shared LaTeX files for pages 10 and 12. The other pages are in the main source. The LaTeX build creates the section bookmarks. Yingjie can refresh the submission copy with `python3 final/slides/build.py --publish`.
+Edit all 20 pages in [Yingjie_Ma-Project.tex](Yingjie_Ma-Project.tex). Run `python3 final/slides/build.py --publish` to update the PDF in `final/slides/`.
 
 ## Reproduce the analysis
 

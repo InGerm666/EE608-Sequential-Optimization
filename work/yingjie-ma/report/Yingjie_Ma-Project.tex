@@ -150,7 +150,16 @@
   \capt{Each panel shows the fit before selection ($\mu_t\pm2\sigma_t$) and the subsequent outcome (open circle). For this start, GP-Mean and EI both reached 21.970~W at trial seven.}
 }
 
-\input{../../../final/slides/10_conditions.tex}
+% 10  External benchmark
+\slide{Validation}{Measured surface quality across six operating conditions}{
+  \fig{40}{352}{f10_sweeps}
+  \tagl{513}{339}{Experimental record}
+  \blk{513}{325}{247}{The dataset covers 84 polished areas on one AISI 410 stainless steel plate. Each sweep varies power over the same 14 settings at a fixed frequency and spot diameter.}
+  \tagl{513}{213}{Location of the minimum}
+  \blk{513}{199}{247}{In five sweeps, the best power is at least 27.475 W. At 40 kHz and 125 µm, the score reaches 25.04 nm at 21.970 W, then rises to 113.49 nm at maximum power.}
+  \take{The highest power minimizes the recorded score in only one of the six sweeps.}
+  \capt{A. Temmler (2020), \href{https://doi.org/10.17632/mk4jhv3h7k.1}{Mendeley Data V1}, CC BY 4.0. We used 558 valid white-light interferometry readings in the 5–10~µm band. Diamonds mark the minima.}
+}
 
 % 11  Matched replay and verification
 \slide{Validation}{Evaluation over all three-power starting sets}{
@@ -169,7 +178,24 @@
   \capt{The check covers 6 policies, 2,184 starts and 11 decisions per start. Replays share the same physical measurements, so their hit rates describe this dataset.}
 }
 
-\input{../../../final/slides/12_policies.tex}
+% 12  Main result
+\slide{Validation}{Five policies reach the pooled target in eight trials}{
+  \fig{40}{352}{f12_convergence}
+  \tagl{508}{339}{Exact hits out of 2,184 starts}
+  \node[anchor=north west] at (508,323) {\sz{11.5}{15}\renewcommand{\arraystretch}{1.38}\arrayrulecolor{line}%
+    \begin{tabular}{@{}L{100pt}R{39pt}R{39pt}R{31pt}@{}}
+    \textbf{Policy} & $B=7$ & $B=8$ & $B_{90}$\\ \midrule
+    \hi{GP-LCB} & \hi{1,948} & \hi{2,151} & \hi{8}\\
+    EI & 1,807 & 2,033 & 8\\
+    Descending power & 1,918 & 2,023 & 8\\
+    Bisection & 1,825 & 2,021 & 8\\
+    Two-step EI & 1,816 & 1,997 & 8\\
+    GP-Mean & 1,691 & 1,909 & 9\\ \bottomrule
+  \end{tabular}};
+  \blk[font=\sz{12.5}{16.5}]{508}{151}{252}{At seven trials GP-LCB fell 18 hits short. The eighth trial raised its hit rate from 89.19\% to 98.49\%.}
+  \take{The minimum budget among the six reference policies is eight trials, including the initial three.}
+  \capt{Each policy retains the best measured score, so its hit rate cannot decrease as the budget grows. The reference GP uses a length scale of two grid steps and no interpolation.}
+}
 
 % 13  Secondary criterion
 \slide{Validation}{Recovery rates within each operating condition}{
