@@ -105,7 +105,7 @@ def b(t, **k):
 
 
 def _caps(label):
-    return label.upper().replace("ΜM", "µm").replace("KHZ", "kHz")
+    return label.upper().replace("ΜM", "µm").replace("KHZ", "kHz").replace(" NM", " nm").replace("(NM)", "(nm)")
 
 
 def header(s, kicker, title, size=28):
@@ -213,3 +213,34 @@ def save(prs, out):
                 data = xml.encode("utf-8")
             zout.writestr(item, data)
     shutil.move(tmp, out)
+
+
+# ---- math runs: Latin/Greek letters in Cambria italic; operators stay in the body font
+MATH = {"font": "Cambria", "italic": True}
+
+
+def m(t, **k):
+    """Math variable, e.g. m("p")."""
+    return (t, {**MATH, **k})
+
+
+def ms(t, **k):
+    """Math subscript (Cambria italic)."""
+    return (t, {**MATH, "sub": True, **k})
+
+
+def sup(t, **k):
+    """Superscript in the body font, e.g. sup("*"), sup("T"), sup("−1")."""
+    return (t, {"sup": True, **k})
+
+
+def subs(t, **k):
+    """Subscript in the body font, for operators such as '∈' that Cambria lacks."""
+    return (t, {"italic": True, "sub": True, **k})
+
+
+def result(s, y, h, runs, size=17):
+    """One-sentence technical result with the gold bar (replaces slogan key lines)."""
+    rect(s, LEFT, y + 0.06, 0.06, h - 0.06, GOLD, "Result bar")
+    text(s, LEFT + 0.30, y, WIDTH - 0.30, h, [runs if isinstance(runs, list) else [runs]], size=size,
+         name="Result", anchor=MSO_ANCHOR.MIDDLE)

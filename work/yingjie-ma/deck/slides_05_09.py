@@ -31,7 +31,7 @@ def feasible_set(prs):
     from pptx.util import Inches, Pt
 
     s = S.new_slide(prs)
-    S.header(s, K, "The feasible set decides what the search can find")
+    S.header(s, K, "Feasible set of the trial-selection problem: global and local search")
     M = {"font": "Cambria", "italic": True}
 
     def m(t, **k):
@@ -104,60 +104,110 @@ def feasible_set(prs):
         ("Local search hits by trial 8", "0"),
         ("Global search hits by trial 8", "1,046"),
     ], size=15, highlight={(3, 1)}, row_h=0.34, name="Reachability table")
-    S.key_line(s, 6.22, 0.55, "Fix the search range before choosing the rule; the rule only orders the feasible set.",
-               size=19)
+    S.result(s, 6.22, 0.55, ["Local feasible set: P(hit) = 0 for 1,067 of 2,184 starts (48.9%), for every rule and every budget ",
+                             m("B"), "."], size=17)
     S.footnote(s, [m("a", color=S.MUTED), ms("t"), (": the rule's acquisition score, e.g. GP-LCB ", {}),
                    ("μ", {**M, "color": S.MUTED}), ("t", {**M, "sub": True}), (" − 2", {}),
                    ("σ", {**M, "color": S.MUTED}), ("t", {**M, "sub": True}),
                    (". Counts: work/xinhai-liu/08_local_global/08_local_global.csv.", {})])
 
 
+def posterior(prs):
+    """Slide 6: GP posterior after S3, uniqueness of the fit, conditioning."""
+    from style import m, ms, sup, subs
+    s = S.new_slide(prs)
+    S.header(s, K, "Gaussian-process posterior after three trials at 40 kHz, 125 µm")
+    S.column(s, 0.60, 1.70, 6.0, "01   Posterior from the three measured scores", 1)
+    S.text(s, 0.60, 2.15, 6.0, 1.75, [
+        ["Kernel  ", m("k"), "(", m("r"), ") = (1 + √5", m("r"), "/", m("ℓ"), " + 5", m("r"), sup("2"), "/3", m("ℓ"), sup("2"),
+         ") exp(−√5", m("r"), "/", m("ℓ"), "),  ", m("ℓ"), " = 3.67 W"],
+        ["Data  ", m("z"), ms("i"), " = (", m("J"), ms("i"), " − ", m("J̄"), ")/", m("s"), ",  noise variance ", m("e"), ms("i"),
+         sup("2"), "/", m("s"), sup("2"), ",  ", m("e"), ms("i"), " = jackknife SE of ", m("J"), ms("i")],
+        [m("A"), " = ", m("K"), " + diag(", m("e"), ms("i"), sup("2"), "/", m("s"), sup("2"), ")"],
+        [m("μ"), ms("3"), "(", m("p"), ") = ", m("J̄"), " + ", m("s"), " ", m("k"), "(", m("p"), ")", sup("T"), m("A"), sup("−1"),
+         m("z"), "      ", m("σ"), ms("3"), sup("2"), "(", m("p"), ") = ", m("s"), sup("2"), "[1 − ", m("k"), "(", m("p"), ")",
+         sup("T"), m("A"), sup("−1"), m("k"), "(", m("p"), ")]"],
+    ], size=15, after=5, name="Posterior")
+    S.column(s, 0.60, 4.05, 6.0, "02   Unique, well-conditioned fit", 2)
+    S.text(s, 0.60, 4.50, 6.0, 1.50, [
+        [m("α"), " = ", m("A"), sup("−1"), m("z"), " minimises ½", m("α"), sup("T"), m("A"), m("α"), " − ", m("z"), sup("T"), m("α"),
+         ". ", m("K"), " ⪰ 0 and ", m("e"), ms("i"), sup("2"), "/", m("s"), sup("2"), " > 0 give ", m("A"),
+         " ≻ 0, so the problem is strictly convex and ", m("α"), " is unique."],
+        ["We solve ", m("A"), m("α"), " = ", m("z"), " directly: cond(", m("A"), ") = 20.8 here and at most 158.1 on any replay path."],
+    ], size=15, after=6, name="Uniqueness")
+    S.picture(s, "f06_fit", 6.85, 1.70, w=5.88)
+    S.result(s, 6.12, 0.62, ["Lowest mean ", m("μ"), ms("3"), " = 40.60 nm at 16.465 W, above the best measured 37.63 nm; ",
+                             m("μ"), ms("3"), " − 2", m("σ"), ms("3"), " < 37.63 nm at 10 of 11 candidates."], size=16)
+    S.footnote(s, ["Measured ", m("J", color=S.MUTED), " = 80.68, 44.52, 37.63 nm with ", m("e", color=S.MUTED),
+                   ms("i", color=S.MUTED), " = 12.76, 2.01, 2.54 nm. Away from the data ", m("μ", color=S.MUTED),
+                   ms("3", color=S.MUTED), " → ", m("J̄", color=S.MUTED), " = 54.3 nm and ", m("σ", color=S.MUTED),
+                   ms("3", color=S.MUTED), " → ", m("s", color=S.MUTED), " = 18.9 nm."])
+
+
+def policies(prs):
+    """Slide 7: acquisition rules and the trial-4 choice of each policy at 40 kHz, 125 µm."""
+    from style import m, ms
+    s = S.new_slide(prs)
+    S.header(s, K, "Acquisition rules of the six policies and their trial-4 choices")
+    S.table(s, 0.60, 1.70, [2.35, 6.18, 1.70, 1.90], [
+        ["Policy", "Next power pₜ₊₁, chosen over the feasible set Fₜ", "Trial 4 (W)", "First hit (trial)"],
+        ["GP-Mean", "argmin μₜ(p)", "16.465", "7"],
+        ["GP-LCB", "argmin μₜ(p) − 2σₜ(p)", "20.135", "8"],
+        ["EI", "argmax E[max(J_best − f(p), 0)]", "18.300", "7"],
+        ["Two-step EI", "argmax EI(p) + E[best EI after a simulated result at p]", "18.300", "8"],
+        ["Descending power", "highest untested power", "32.980", "10"],
+        ["Bisection", "midpoint of the widest untested gap", "25.640", "9"],
+    ], size=16, highlight={(2, 0), (2, 1), (2, 2), (2, 3)}, row_h=0.52, align=["l", "l", "r", "r"], name="Policy table")
+    S.result(s, 5.62, 0.75, ["From the same three starts, trial 4 ranges from 16.465 to 32.980 W and the first hit of ",
+                             m("p"), S.sup("*"), " = 21.970 W from trial 7 to trial 10."], size=17)
+    S.footnote(s, ["Each policy recommends the tested power with the lowest measured ", m("J", color=S.MUTED),
+                   ". GP rules use the posterior of slide 6. Start: 10.960, 12.795, 14.630 W at 40 kHz, 125 µm "
+                   "(facts.json, example_A)."])
+
+
+def trial4(prs):
+    """Slide 8: GP-LCB values for the candidates, the choice of 20.135 W and the update."""
+    from style import m, ms
+    s = S.new_slide(prs)
+    S.header(s, K, "GP-LCB choice of trial 4 and the posterior after it")
+    S.column(s, 0.60, 1.70, 5.40, "01   Lower confidence bound before trial 4, in nm", 1)
+    S.table(s, 0.60, 2.15, [1.50, 1.25, 1.25, 1.40], [
+        ["Power (W)", "μ₃", "σ₃", "μ₃ − 2σ₃"],
+        ["16.465", "40.60", "9.56", "21.48"],
+        ["18.300", "45.83", "15.42", "14.98"],
+        ["20.135", "49.80", "17.86", "14.07"],
+        ["21.970", "52.11", "18.63", "14.85"],
+        ["23.805", "53.30", "18.83", "15.64"],
+        ["32.980", "54.27", "18.88", "16.50"],
+    ], size=16, highlight={(3, 0), (3, 3)}, row_h=0.42, name="LCB table")
+    S.text(s, 0.60, 5.20, 5.40, 0.50, "Six of the 11 candidates shown; 9.125 W has the highest bound, 40.32 nm.",
+           size=13, color=S.MUTED, name="Table note")
+    S.picture(s, "f07_picks", 6.35, 1.70, w=6.38)
+    S.result(s, 5.95, 0.80, ["Trial 4 at 20.135 W measures ", m("J"), " = 25.83 nm. The best measured score falls from 37.63 to "
+                             "25.83 nm and ", m("μ"), "(21.970 W) falls from 52.11 to 29.78 nm."], size=16)
+    S.footnote(s, "Source: facts.json, trial4_table and trial5_table. Open circles in the figure: predictions at 21.970 W.")
+
+
+def sequence(prs):
+    """Slide 9: the GP-LCB path for the worked example, trials 4 to 8."""
+    from style import m
+    s = S.new_slide(prs)
+    S.header(s, K, "GP-LCB sequence at 40 kHz, 125 µm, trials 4 to 8")
+    S.picture(s, "f09_loop", 0.60, 1.62, w=12.13)
+    S.table(s, 0.60, 5.05, [2.63, 1.90, 1.90, 1.90, 1.90, 1.90], [
+        ["Trial", "4", "5", "6", "7", "8"],
+        ["Power (W)", "20.135", "23.805", "31.145", "18.300", "21.970"],
+        ["J (nm)", "25.83", "31.45", "117.93", "51.93", "25.04"],
+        ["Best measured J (nm)", "25.83", "25.83", "25.83", "25.83", "25.04"],
+    ], size=15, highlight={(1, 5), (2, 5), (3, 5)}, row_h=0.36, name="Sequence table")
+    S.footnote(s, ["Trials 5–7 do not lower the best score. Trial 8 measures ", m("p", color=S.MUTED), S.sup("*"),
+                   " = 21.970 W, so this start is a hit at ", m("B", color=S.MUTED),
+                   " = 8. From the same start, GP-Mean and EI reach 21.970 W at trial 7."])
+
+
 def build(prs):
     feasible_set(prs)
-
-    # 6 Regression
-    s = S.new_slide(prs)
-    S.header(s, K, "A Gaussian process scores the 11 untested powers")
-    S.column(s, 0.60, 1.75, 4.6, "01   The model")
-    S.text(s, 0.60, 2.45, 4.6, 3.2,
-           [["Matérn 5/2 kernel, length scale of 2 grid steps."],
-            ["Jackknife error on the diagonal."],
-            ["Output: predicted mean and SD at each untested power."],
-            ["The fit is strictly convex, solved as a linear system."]],
-           size=17, after=10, name="Body")
-    S.picture(s, "f06_fit", 5.60, 1.70, w=7.13)
-    S.footnote(s, "Predictions before trial 4 (Gaussian process fit to the first three measurements).")
-
-    # 7 Six policies
-    s = S.new_slide(prs)
-    S.header(s, K, "Six policies choose the fourth power")
-    S.table(s, 0.60, 1.75, [2.7, 7.4, 2.03],
-            [["Policy", "Selection rule", "Trial 4 (W)"],
-             ["GP-Mean", "Lowest predicted mean", "16.465"],
-             ["GP-LCB", "Lowest μ − 2σ", "20.135"],
-             ["EI", "Highest expected improvement", "18.300"],
-             ["Two-step EI", "EI now plus best EI next trial", "18.300"],
-             ["Descending power", "Highest untested power", "32.980"],
-             ["Bisection", "Split the widest open interval", "25.640"]],
-            size=18, highlight={(2, 0), (2, 2)}, row_h=0.56, align=["l", "l", "r"])
-    S.key_line(s, 5.85, 0.7, "Same three starts, six different fourth trials.", size=22)
-    S.footnote(s, "Each policy then recommends the tested power with the lowest measured score.")
-
-    # 8 Trial selection
-    s = S.new_slide(prs)
-    S.header(s, K, "GP-LCB tests 20.135 W; trial 4 reshapes the prediction")
-    S.column(s, 0.60, 1.75, 4.6, "01   Selection and update")
-    S.text(s, 0.60, 2.45, 4.6, 3.0,
-           [[b("20.135 W", color=S.GOLD), " has the lowest bound."],
-            [b("25.83 nm", color=S.GOLD), " measured at trial 4."],
-            ["The prediction at 21.970 W falls from 52.11 to 29.78 nm."]],
-           size=18, after=14, name="Body")
-    S.picture(s, "f07_picks", 5.60, 1.75, w=7.13)
-    S.footnote(s, "Open circles at 21.970 W are predictions before and after trial 4.")
-
-    # 9 Worked example
-    s = S.new_slide(prs)
-    S.header(s, K, "Trials 4 to 8: the search reaches 21.970 W")
-    S.picture(s, "f09_loop", 0.60, 1.70, w=12.13)
-    S.key_line(s, 5.30, 0.9, "Trial 8 scores 25.04 nm at 21.970 W, down from 25.83 nm.", size=22)
-    S.footnote(s, "Each panel: fit before selection (μ ± 2σ) and the new measurement (open circle).")
+    posterior(prs)
+    policies(prs)
+    trial4(prs)
+    sequence(prs)
