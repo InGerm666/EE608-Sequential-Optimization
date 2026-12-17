@@ -1,0 +1,18 @@
+% 12  Main result
+\slide{Validation}{Five policies reach the pooled target in eight trials}{
+  \fig{40}{352}{f12_convergence}
+  \tagl{508}{339}{Exact hits out of 2,184 starts}
+  \node[anchor=north west] at (508,323) {\sz{11.5}{15}\renewcommand{\arraystretch}{1.38}\arrayrulecolor{line}%
+    \begin{tabular}{@{}L{100pt}R{39pt}R{39pt}R{31pt}@{}}
+    \textbf{Policy} & $B=7$ & $B=8$ & $B_{90}$\\ \midrule
+    \hi{GP-LCB} & \hi{1,948} & \hi{2,151} & \hi{8}\\
+    EI & 1,807 & 2,033 & 8\\
+    Descending power & 1,918 & 2,023 & 8\\
+    Bisection & 1,825 & 2,021 & 8\\
+    Two-step EI & 1,816 & 1,997 & 8\\
+    GP-Mean & 1,691 & 1,909 & 9\\ \bottomrule
+  \end{tabular}};
+  \blk[font=\sz{12.5}{16.5}]{508}{151}{252}{At seven trials GP-LCB fell 18 hits short. The eighth trial raised its hit rate from 89.19\% to 98.49\%.}
+  \take{The minimum budget among the six reference policies is eight trials, including the initial three.}
+  \capt{Each policy retains the best measured score, so its hit rate cannot decrease as the budget grows. The reference GP uses a length scale of two grid steps and no interpolation.}
+}

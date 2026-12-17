@@ -64,6 +64,11 @@
 % \slide{SECTION}{Headline}{tikz body}
 \newcommand{\slide}[3]{%
 \clearpage\stepcounter{slide}%
+\def\currentgroup{#1}%
+\ifx\currentgroup\previousgroup\else
+  \pdfbookmark[0]{#1}{section-\arabic{slide}}%
+  \global\let\previousgroup\currentgroup
+\fi
 \begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt,shift={(current page.south west)},
   every node/.style={inner sep=0pt,outer sep=0pt,text=ink}]
   \node[anchor=base west,font=\sz{9.5}{12}\bfseries,text=sea] at (40,423) {EE 608\quad/\quad\MakeUppercase{#1}};

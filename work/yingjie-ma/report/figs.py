@@ -77,35 +77,70 @@ def draw_fit(a, seen, q, band=True, lcb=False, lw=2.2):
 
 
 def f06():
-    w, h = 300, 232
-    f = fig(w, h); a = axes(f, w, h, 40, 34, 8, 12); grid(a)
-    q = np.linspace(P[0], P[-1], 500); seen = seen_of(EXAMPLE)
-    mu, sd = draw_fit(a, seen, q)
-    a.text(26.5, 57.5, r"mean $\mu_3$", color=SEA, fontsize=9, weight="bold", ha="center")
-    a.text(26.5, 80, r"$\mu_3 \pm 2\sigma_3$", color="#145C53", fontsize=9, ha="center")
-    a.text(15.6, 84, "3 measured\nscores", color=INK, fontsize=8.5, ha="left", va="center")
-    a.set(xlim=(8.2, 33.9), ylim=(-2, 100), xticks=[10, 15, 20, 25, 30], xlabel="Laser power (W)", ylabel="Score (nm)")
+    """Only the three initial observations enter this fit."""
+    w, h = 356, 225
+    f = fig(w, h)
+    a = axes(f, w, h, 40, 33, 12, 11)
+    grid(a)
+    q = np.linspace(P[0], P[-1], 600)
+    draw_fit(a, seen_of(EXAMPLE), q)
+    a.set(xlim=(8, 34), ylim=(0, 100), xticks=[10, 15, 20, 25, 30],
+          yticks=range(0, 101, 20), xlabel="Laser power (W)", ylabel="Surface score (nm)")
+    a.text(13.2, 82, "Three measured scores", color=INK, fontsize=9.4,
+           ha="left", va="center", weight="bold")
+    a.text(27.1, 59, "Predicted score", color=SEA, fontsize=9.5, weight="bold", ha="center")
+    a.axhline(min(value[0] for value in seen_of(EXAMPLE).values()), color=DUST,
+              lw=.95, ls=(0, (3, 3)), zorder=1.1)
+    a.text(33.4, 40.2, "Best measured score  37.63", color=INK, fontsize=8.7,
+           ha="right", va="bottom")
+    a.text(26.9, 26.5, r"$\mu_3 \pm 2\sigma_3$", color="#17594F",
+           fontsize=9.4, ha="center")
     save(f, "f06_fit")
 
 
-# ---------------------------------------------------------------- 07 three picks from one fit
+# ---------------------------------------------------------------- 07 observed change after the decision
 def f07():
-    w, h = 388, 252
-    f = fig(w, h); a = axes(f, w, h, 40, 34, 8, 12); grid(a)
-    q = np.linspace(P[0], P[-1], 500); seen = seen_of(EXAMPLE)
-    draw_fit(a, seen, q)
-    rem = [p for p in P if p not in seen]
-    m, s = gpr(seen, rem)
-    a.plot(rem, m - 2 * s, "o", color=CLAY, ms=4.2, zorder=4)
-    a.plot(rem, m, "o", color=SEA, ms=3.6, zorder=4, mfc="white", mew=1.2)
-    picks = [(16.465, "GP-Mean", DUST, 99), (18.300, "EI", PLUM, 108), (20.135, "GP-LCB", SEA, 117)]
-    for p, name, col, ytxt in picks:
-        a.plot([p, p], [-6, ytxt - 3], color=col, lw=1.1, ls=(0, (3, 2)), zorder=1)
-        a.text(p, ytxt, name, color=col, fontsize=9, weight="bold", ha="center", va="center")
-    a.text(30.2, 60.5, r"mean $\mu_3$", color=SEA, fontsize=9, weight="bold", ha="center")
-    a.text(27.6, 3.5, r"bound $\mu_3 - 2\sigma_3$", color=CLAY, fontsize=9, weight="bold", ha="center", va="center")
-    a.set(xlim=(8.2, 33.9), ylim=(-6, 124), xticks=[10, 15, 20, 25, 30], yticks=[0, 25, 50, 75, 100],
-          xlabel="Laser power (W)", ylabel="Score (nm)")
+    """Select the fourth trial before revealing it. Compare fits at a still-hidden power."""
+    w, h = 360, 217
+    f = fig(w, h)
+    a = axes(f, w, h, 40, 32, 12, 10)
+    grid(a)
+    known = seen_of(EXAMPLE)
+    remaining = [p for p in P if p not in known]
+    m, sd = gpr(known, remaining)
+    chosen = remaining[np.argmin(m - 2 * sd)]
+    assert np.isclose(chosen, 20.135)
+    target = 21.970
+    q = np.linspace(P[0], P[-1], 600)
+    before = gpr(known, q)[0]
+    measured = A[chosen]
+    updated = {**known, chosen: (measured.score_nm, measured.se_nm)}
+    after = gpr(updated, q)[0]
+    assert target not in updated
+    v3, v4 = [gpr(obs, [target])[0][0] for obs in (known, updated)]
+    assert (round(v3, 2), round(v4, 2)) == (52.11, 29.78)
+    a.plot(q, before, lw=1.9, ls=(0, (4, 2)), color=DUST)
+    a.plot(q, after, lw=2.2, color=SEA)
+    a.scatter(list(known), [v[0] for v in known.values()], s=43, color=INK,
+              edgecolor="white", linewidth=1, zorder=5)
+    a.scatter([chosen], [measured.score_nm], marker="D", s=54, color=CLAY,
+              edgecolor="white", linewidth=1, zorder=6)
+    a.annotate(f"Trial 4 at {chosen:.3f} W", xy=(chosen, measured.score_nm),
+               xytext=(10.0, 11.2), ha="left", va="center", color=CLAY, fontsize=9.3, weight="bold",
+               arrowprops=dict(arrowstyle="-", color=CLAY, lw=.9, shrinkA=1, shrinkB=5))
+    a.plot([target, target], [v4, v3], color=DUST, lw=.9, ls=":", zorder=1)
+    for v, color in [(v3, DUST), (v4, SEA)]:
+        a.plot(target, v, "o", ms=5.5, markerfacecolor="white",
+               markeredgecolor=color, markeredgewidth=1.4, zorder=5)
+    a.text(target, 66, f"{target:.3f} W", va="bottom", ha="center",
+           color=INK, fontsize=9.4, weight="bold")
+    a.plot([target, target], [v3+3, 64], color=DUST, lw=.9, ls=":")
+    a.text(29.1, 60, "Before trial 4", ha="center", va="center",
+           color=DUST, fontsize=9.5, weight="bold")
+    a.text(29.1, 38, "After trial 4", ha="center", va="center",
+           color=SEA, fontsize=9.5, weight="bold")
+    a.set(xlim=(8, 34), ylim=(0, 90), xticks=[10, 15, 20, 25, 30],
+          yticks=range(0, 81, 20), xlabel="Laser power (W)", ylabel="Surface score (nm)")
     save(f, "f07_picks")
 
 

@@ -28,14 +28,9 @@ For the 40 kHz, 125 µm sweep, GP-LCB hit the optimum in 363 of 364 starts. Excl
 
 ## Build the PDF
 
-The LaTeX source uses the existing vector figures in `figs/`, system fonts Arial and Georgia, and the bundled Lete Sans Math font. From the repository root run
+From the repository root run `python3 final/slides/build.py`. The preview appears in this folder. The build uses Tectonic, system fonts Arial and Georgia, the bundled Lete Sans Math font and the vector figures in `figs/`. Use `--offline` with an existing Tectonic cache.
 
-```sh
-cd work/yingjie-ma/report
-tectonic Yingjie_Ma-Project.tex
-```
-
-Alternatively, run XeLaTeX twice. The reviewed PDF retains the first four pages from the approved draft and adds section bookmarks. A fresh LaTeX build may differ slightly in font rendering.
+The [review guide](../../../final/slides/README.md) covers the shared LaTeX files for pages 10 and 12. The other pages are in the main source. The LaTeX build creates the section bookmarks. Yingjie can refresh the submission copy with `python3 final/slides/build.py --publish`.
 
 ## Reproduce the analysis
 
