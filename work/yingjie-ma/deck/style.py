@@ -201,6 +201,12 @@ def table(s, x, y, widths, rows, size=16, highlight=(), row_h=0.42, name="Table"
 def save(prs, out):
     """Save, then recolour hyperlinks in the theme from Office blue to the muted grey."""
     out = str(out)
+    cp = prs.core_properties
+    cp.title = "Sequential Optimization of Laser Polishing Parameters under Experimental Budget Constraints"
+    cp.author = "Yi Lu, Yingjie Ma, Xinhai Liu"
+    cp.last_modified_by = "Yingjie Ma"
+    cp.subject = "EE 608 final project"
+    cp.keywords = cp.comments = cp.category = ""
     prs.save(out)
     tmp = out + ".tmp"
     with zipfile.ZipFile(out) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:

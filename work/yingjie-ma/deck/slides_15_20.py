@@ -73,87 +73,74 @@ def local_global(prs):
 
 
 def conclusions(prs):
+    """Slide 18: four high-level conclusions, in words only (text agreed with the team)."""
     s = S.new_slide(prs)
     S.header(s, "Major conclusions", "Conclusions")
     items = [
-        ("01   Minimum budget",
-         [[m("B"), " = 8 total trials (three starts and five selections) is the smallest budget at which any of the six "
-           "policies reaches ", m("H"), " ≥ 0.90 over 2,184 starts."]]),
-        ("02   Policy",
-         [["GP-LCB (", m("κ"), " = 2, ", m("ℓ"), " = 3.67 W, jackknife noise) hits 2,151 of 2,184 starts (98.49%) and "
-           "is the only policy with ≥ 90% in all six conditions at ", m("B"), " = 8."]]),
-        ("03   Feasible set",
-         [["The search must cover all 14 powers. In 1,067 starts ", m("p"), sup("*"), " lies outside the start interval, "
-           "and local search is capped at 1,117 hits (51.1%)."]]),
+        ("Intuition about the next trial can be turned into a computable criterion.",
+         "We express the practical judgment of which power to test next as a quantitative trade-off between the "
+         "model's prediction and its uncertainty, and use it as the selection criterion. Every choice then has a "
+         "theoretical basis, and replaying existing data can check whether the criterion itself is meaningful."),
+        ("Uncertainty should enter the selection criterion.",
+         "We include the model's prediction error for each untested power together with its predicted value, and "
+         "test the criterion on conditions whose optima lie at different positions. The resulting policy stays "
+         "stable across conditions and does not rely on assumptions about the shape of the response curve."),
+        ("The search range should be decided as part of the problem.",
+         "We write the powers allowed for testing as an explicit feasible set, and compare a full-range search with "
+         "a search confined to the range of the initial trials. This shows, before any algorithm is chosen, whether "
+         "the best power is reachable. A loss caused by the range cannot be recovered by the selection criterion."),
+        ("The number of trials should be fixed before the experiment.",
+         "We compare a fixed budget with a model-based stopping criterion on the same initial combinations. With "
+         "few samples the fixed budget is more reliable, because the model's confidence intervals do not yet "
+         "support a decision to stop early."),
     ]
-    y = 1.70
-    for i, (label, runs) in enumerate(items):
-        S.column(s, 0.60, y, 6.30, label, i + 1)
-        S.text(s, 0.60, y + 0.42, 6.30, 0.85, runs, size=15, name=f"Conclusion {i + 1}")
-        y += 1.45
-    S.column(s, 7.25, 1.70, 5.48, "04   Fixed budget and adaptive stopping", 4)
-    S.table(s, 7.25, 2.12, [2.18, 1.65, 1.65], [
-        ["GP-LCB", "Fixed B = 8", "Adaptive stop"],
-        ["Mean trials", "8.00", "8.92"],
-        ["Hits", "2,151", "2,044"],
-        ["Hit rate", "98.49%", "93.59%"],
-        ["Worst condition", "95.60%", "61.54%"],
-    ], size=15, highlight={(1, 1), (2, 1), (3, 1), (4, 1)}, row_h=0.40, name="Stopping table")
-    S.text(s, 7.25, 4.30, 5.48, 0.95, [
-        ["Adaptive rule: stop when min", S.subs("p∈U"), ms("t"), " [", m("μ"), ms("t"), " − 2", m("σ"), ms("t"),
-         "] ≥ min", S.subs("p∈S"), ms("t"), " ", m("J"), ", with ", m("U"), ms("t"), " the untested powers."],
-        [("All 140 adaptive misses occur at 40 kHz, 200 µm.", {"color": S.MUTED})],
-    ], size=14, after=4, name="Stop rule")
-    S.result(s, 6.05, 0.75, ["Recommended procedure: three starting trials, five GP-LCB selections over all 14 powers, "
-                             "then the tested power with the lowest measured ", m("J"), "."], size=16)
-    S.footnote(s, "Source: 09_performance.csv, 08_local_global.csv, facts.json (stop_rule). All counts at B = 8 total trials.")
+    w = 5.87
+    for i, (claim, body) in enumerate(items):
+        x = 0.60 + (i % 2) * 6.27
+        y = 1.70 + (i // 2) * 2.62
+        S.column(s, x, y, w, f"0{i + 1}", i + 1)
+        S.text(s, x, y + 0.50, w, 2.00, [[(claim, {"bold": True, "size": 17})], body], size=14, after=7,
+               name=f"Conclusion {i + 1}", spacing=1.08)
+
+
+def _essay(s, paragraphs, y=1.85, size=17):
+    S.text(s, 0.60, y, 10.60, 4.60, paragraphs, size=size, after=14, name="Essay", spacing=1.12)
 
 
 def limitations(prs):
+    """Slide 19: limitations as a short essay, in words only (text agreed with the team)."""
     s = S.new_slide(prs)
-    S.header(s, "Major conclusions", "Limitations of the benchmark")
-    w = 5.88
-    S.column(s, 0.60, 1.70, w, "01   Misses at B = 8", 1)
-    S.stat(s, 0.60, 2.12, 1.70, "33", "starts (1.51%)", color=S.CORAL, size=34)
-    S.stat(s, 2.35, 2.12, 2.05, "11.59%", "mean relative gap", color=S.CORAL, size=34)
-    S.stat(s, 4.50, 2.12, 1.98, "44.6%", "largest gap", color=S.CORAL, size=34)
-    S.text(s, 0.60, 3.55, w, 0.80, [["Gap = [", m("J"), "(", m("p̂"), ms("B"), ") − ", m("J"), sup("*"), "] / ",
-                                     m("J"), sup("*"), " for the recommended tested power ", m("p̂"), ms("B"), "."]],
-           size=14, color=S.MUTED, name="Gap definition")
-    S.column(s, 0.60, 4.45, w, "02   Objective", 2)
-    S.text(s, 0.60, 4.87, w, 1.00, "J = mean + SD of Sa readings measures roughness and within-area variation only. "
-                                   "Pores, burrs and subsurface defects are not measured.", size=14, name="Objective")
-    S.column(s, 6.85, 1.70, w, "03   Data", 3)
-    S.text(s, 6.85, 2.12, w, 1.60, [
-        "One steel plate, 84 areas, one area per power. Overlapping starts reuse the same measurements.",
-        [m("p"), sup("*"), " is the best of 14 recorded powers. At 40 kHz, 125 µm the runner-up is 0.79 nm worse, "
-         "below the 1.05 nm standard error of ", m("J"), "(", m("p"), sup("*"), ")."],
-    ], size=14, after=6, name="Data limits")
-    S.column(s, 6.85, 4.45, w, "04   Tuning", 4)
-    S.text(s, 6.85, 4.87, w, 1.00, [["The reference ℓ = 2 steps follows the proposal. κ and ℓ were varied on the same plate, so the ℓ = 4 "
-                                     "result (", m("B"), sup("90"), " = 7) is in-sample."]],
-           size=14, name="Tuning")
-    S.result(s, 6.10, 0.65, "The results hold for this plate and this 14-power grid; transfer to new parts needs independent "
-                            "measurements.", size=16)
-    S.footnote(s, "Source: facts.json (reference GP-LCB: misses8, mean_gap8_of_misses, max_gap8; runner_up_margin_nm; optimum).")
+    S.header(s, "Major conclusions", "Limitations")
+    _essay(s, [
+        "Experimental data from the physical world are expensive, and we could not find a public data set complete "
+        "enough to test this method fully. The steel-plate data used here are richer than our own FFF measurements, "
+        "but they still contain measurements only at a limited set of discrete power levels. The best power "
+        "therefore means the best of the recorded powers. A power recommended by the optimization can fall between "
+        "two levels; such a point does not exist in the original data and cannot be verified with it.",
+        "The method has also not yet been tested in real processing. Only when selection, processing and "
+        "measurement are connected in a closed loop can we confirm whether it can be used to choose trials in "
+        "practice.",
+        "Finally, this study optimizes a single parameter, laser power, under fixed operating conditions, and has "
+        "not been extended to several parameters at once. As the number of parameters grows, the number of points "
+        "the algorithm needs to test rises quickly, beyond what real experiments can afford.",
+    ])
 
 
 def future(prs):
+    """Slide 20: future work as a short essay, in words only (text agreed with the team)."""
     s = S.new_slide(prs)
     S.header(s, "Future work", "Future work")
-    S.picture(s, "f20_offgrid", 0.60, 1.75, w=4.40)
-    S.text(s, 0.60, 4.95, 4.40, 0.70, "Five-point local fit: predicted minimum at 21.265 W (not measured).",
-           size=13, color=S.MUTED, name="Figure note")
-    x, w = 5.45, 7.28
-    S.column(s, x, 1.70, w, "01   Independent plates", 1)
-    S.text(s, x, 2.12, w, 0.70, "Repeat the replay on new plates, with repeated areas per power to estimate "
-                                "trial-to-trial variance.", size=15, name="Future 1")
-    S.column(s, x, 2.95, w, "02   Off-grid recommendation", 2)
-    S.text(s, x, 3.37, w, 0.70, "Paired physical trials at 21.265 W (model minimum) and 21.970 W (recorded optimum) "
-                                "at 40 kHz, 125 µm.", size=15, name="Future 2")
-    S.column(s, x, 4.20, w, "03   FFF parts", 3)
-    S.text(s, x, 4.62, w, 0.90, "Apply the same sequential procedure to 3D-printed (FFF) surfaces at several angles, "
-                                "with burr and pore metrics added to J.", size=15, name="Future 3")
+    _essay(s, [
+        "The next step is to close the loop in a real experiment: the algorithm proposes the next power, the part "
+        "is processed and measured, and the result is returned to the model. The first test is to measure the power "
+        "that the algorithm recommends but the original data do not contain, and to check whether it improves on "
+        "the best recorded power.",
+        "We then plan to bring the method back to its original goal, laser polishing of FFF-printed parts: finding "
+        "the best parameters for surfaces at different inclination angles, and adding quality measures beyond "
+        "roughness, such as burrs and pores, to the score.",
+        "Finally, we want to extend the selection from laser power alone to several process parameters. This "
+        "requires studying how to search a higher-dimensional parameter space with only a small number of trials.",
+    ])
     S.rect(s, 0.60, 5.98, S.WIDTH, 0.01, S.RULE, "Closing rule")
     S.text(s, 0.60, 6.20, S.WIDTH, 0.55, "Thank you", size=30, bold=True, color=S.GOLD, name="Thank you")
 
