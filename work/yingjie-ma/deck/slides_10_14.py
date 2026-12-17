@@ -63,7 +63,7 @@ def replay(prs):
 
 def pooled(prs):
     s = S.new_slide(prs)
-    S.header(s, K, "Five policies reach 90% overall after eight trials")
+    S.header(s, K, "Comparing six search policies across trial budgets")
     S.picture(s, "f12_convergence", 0.60, 1.70, w=6.95)
     S.column(s, 7.85, 1.70, 4.88, "01   Hit rates across 2,184 starts", 1)
     S.table(s, 7.85, 2.12, [1.95, 0.95, 0.95, 1.03], [
@@ -86,7 +86,7 @@ def pooled(prs):
 
 def by_condition(prs):
     s = S.new_slide(prs)
-    S.header(s, K, "Only GP-LCB clears 90% in all six conditions by trial 8")
+    S.header(s, K, "Evaluating reliability across six operating conditions")
     S.picture(s, "f13_heat", 0.60, 1.75, w=7.90)
     S.column(s, 8.85, 1.70, 3.88, "01   Reliability at eight trials", 1)
     # All 161 misses for descending power occur in the 40 kHz, 125 µm sweep.
@@ -109,7 +109,7 @@ def by_condition(prs):
 
 def sensitivity(prs):
     s = S.new_slide(prs)
-    S.header(s, K, "Doubling the GP length scale improves the pooled hit rate")
+    S.header(s, K, "Testing how model settings affect GP-LCB performance")
     S.picture(s, "f14_knobs", 0.60, 1.75, w=6.40, crop_right=0.36)
     S.text(s, 0.60, 4.40, 6.40, 1.40, [
         "Higher κ favors uncertain powers. At eight trials, κ = 2 gave more hits than either extreme (κ = 0 or 4).",

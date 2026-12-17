@@ -92,26 +92,24 @@ def local_global(prs):
 
 
 def conclusions(prs):
-    """Slide 18: four high-level conclusions, in words only (text agreed with the team)."""
+    """Slide 18: replay results, choice of policy and search range."""
     s = S.new_slide(prs)
     S.header(s, "Major conclusions", "Conclusions")
     items = [
-        ("Intuition about the next trial can be turned into a computable criterion.",
-         "We express the practical judgment of which power to test next as a quantitative trade-off between the "
-         "model's prediction and its uncertainty, and use it as the selection criterion. Every choice then has a "
-         "theoretical basis, and replaying existing data can check whether the criterion itself is meaningful."),
-        ("Uncertainty should enter the selection criterion.",
-         "We include the model's prediction error for each untested power together with its predicted value, and "
-         "test the criterion on conditions whose optima lie at different positions. The resulting policy stays "
-         "stable across conditions and does not rely on assumptions about the shape of the response curve."),
-        ("The search range should be decided as part of the problem.",
-         "We write the powers allowed for testing as an explicit feasible set, and compare a full-range search with "
-         "a search confined to the range of the initial trials. This shows, before any algorithm is chosen, whether "
-         "the best power is reachable. A loss caused by the range cannot be recovered by the selection criterion."),
-        ("The number of trials should be fixed before the experiment.",
-         "We compare a fixed budget with a model-based stopping criterion on the same initial combinations. With "
-         "few samples the fixed budget is more reliable, because the model's confidence intervals do not yet "
-         "support a decision to stop early."),
+        ("Eight trials met the 90% target",
+         "In replay, GP-LCB found the best measured power in 2,151 of 2,184 runs (98.49%). Testing eight "
+         "of the 14 powers reduced the trial count by 42.9%. The mean score gap was 0.175%."),
+        ("GP-LCB was reliable across all six conditions",
+         "Five policies reached 90% overall by trial eight. Only GP-LCB reached that target in every "
+         "condition. Its lowest hit rate was 95.6%, compared with 55.8% for descending power."),
+        ("Two grid steps gave a higher minimum hit rate",
+         "A length scale of four steps reached 90% overall in seven trials, one trial sooner than two "
+         "steps. Both needed eight trials to reach 90% in every condition. We favor two steps because the "
+         "lowest hit rate was 95.6%, versus 94.0% with four steps."),
+        ("The starting range can exclude the best power",
+         "The best power lay outside the starting range in 1,067 runs. Local search missed it every time. "
+         "Full-range GP-LCB found it in 1,046 of those runs by trial eight. We would narrow the range only "
+         "with prior evidence."),
     ]
     w = 5.87
     for i, (claim, body) in enumerate(items):
