@@ -8,68 +8,87 @@ from style import b, m, ms, sup
 
 def descending(prs):
     s = S.new_slide(prs)
-    S.header(s, "Key insights", "Descending power versus GP-LCB by location of p*")
-    S.picture(s, "f15_descending", 0.60, 1.70, w=7.00)
-    S.column(s, 7.95, 1.70, 4.78, "01   Two groups of starts", 1)
-    S.text(s, 7.95, 2.12, 4.78, 1.15, [
-        [m("p"), sup("*"), " among the four highest powers: five conditions, 1,820 starts."],
-        ["Interior ", m("p"), sup("*"), " = 21.970 W: 40 kHz, 125 µm, 364 starts."],
-    ], size=14, after=4, name="Groups")
-    S.column(s, 7.95, 3.45, 4.78, "02   Hits at B = 8", 2)
-    S.table(s, 7.95, 3.87, [1.80, 1.42, 1.56], [
-        ["Group", "Descending", "GP-LCB"],
-        ["Top-four optimum", "1,820 (100%)", "1,788 (98.2%)"],
-        ["Interior optimum", "203 (55.8%)", "363 (99.7%)"],
-        ["All starts", "2,023 (92.6%)", "2,151 (98.5%)"],
-    ], size=14, highlight={(2, 2), (3, 2)}, row_h=0.40, name="Group table")
-    S.result(s, 6.05, 0.70, ["Descending power tests the highest untested power first, so its hit rate depends on ",
-                             m("p"), sup("*"), " lying at the top of the grid: 100% there and 55.8% at the interior "
-                             "optimum."], size=16)
-    S.footnote(s, "Source: facts.json (reference, hits8_by_sweep, optimum_index). B counts total trials.")
+    S.header(s, "Key insights", "The hit rate of a fixed test order depends on where the best power lies", size=26)
+    S.picture(s, "f15_descending", 0.60, 1.70, w=5.60)
+    S.text(s, 0.60, 4.90, 5.60, 0.45,
+           "Hit rate against total trials. Left panel: best power among the four highest levels. "
+           "Right panel: best power in the middle of the range.", size=12, color=S.MUTED, name="Caption")
+    S.table(s, 0.60, 5.45, [3.50, 1.30, 0.80], [
+        ["Starts grouped by position of the best power", "Descending power", "GP-LCB"],
+        ["Among the four highest levels (1,820 starts)", "100%", "98.2%"],
+        ["In the middle of the range (364 starts)", "55.8%", "99.7%"],
+    ], size=12, highlight={(1, 2), (2, 2)}, row_h=0.34, name="Group table")
+    S.text(s, 0.60, 6.60, 5.60, 0.22, "Hit rate at 8 total trials.", size=11, color=S.MUTED, name="Table note")
+    S.text(s, 6.55, 1.75, 6.18, 5.05, [
+        "Descending power is the simplest of the six methods. It builds no model and ignores the results "
+        "already measured; it tests the powers from high to low in a fixed order. Its pooled hit rate also "
+        "exceeds 90%, so we need to ask whether it can replace GP-LCB.",
+        "The difference appears once the starts are split by the position of the best power. When the best "
+        "power is among the four highest levels, the fixed order begins next to it and hits every time. When "
+        "the best power lies in the middle of the range, its hit rate falls to 55.8%, because it must first "
+        "work through the high-power region, where the surface quality is poor.",
+        "The reason is how each method uses information. A fixed order assumes in advance that the best power "
+        "is high, and no measurement changes its next step. A Gaussian process re-estimates the predicted score "
+        "and its uncertainty at every untested power after each trial; where the uncertainty is large, "
+        "information is missing. GP-LCB uses this to decide where to collect information next, so its hit rate "
+        "stays above 98% whether the best power is high or in the middle.",
+        "For a new condition we do not know in advance which part of the information is missing. That is the "
+        "reason for using a Gaussian process.",
+    ], size=14, after=9, name="Argument")
+    S.footnote(s, "Source: facts.json (reference, hits8_by_sweep, optimum_index). 2,184 starts across six conditions.")
 
 
 def exploration(prs):
+    """Slide 16: effect of the uncertainty term, as one short account (text agreed with the team)."""
     s = S.new_slide(prs)
-    S.header(s, "Key insights", "GP-LCB minus GP-Mean hits by budget B")
-    S.picture(s, "f16_explore", 0.60, 1.70, w=7.00)
-    S.column(s, 7.95, 1.70, 4.78, "01   Paired difference", 1)
-    S.text(s, 7.95, 2.12, 4.78, 0.55, [[m("Δ"), "(", m("B"), ") = hits", S.subs("LCB"), "(", m("B"), ") − hits",
-                                       S.subs("Mean"), "(", m("B"), ")"]], size=16, name="Delta")
-    S.table(s, 7.95, 2.80, [1.60, 1.59, 1.59], [
-        ["B", "Δ(B)", "Sign"],
-        ["4", "−145", "Mean ahead"],
-        ["5", "−264", "Mean ahead"],
-        ["6", "−37", "Mean ahead"],
-        ["7", "+257", "LCB ahead"],
-        ["8", "+242", "LCB ahead"],
-    ], size=14, highlight={(5, 0), (5, 1), (5, 2)}, row_h=0.36, name="Delta table")
-    S.text(s, 7.95, 5.05, 4.78, 0.50, "At B = 8: 270 starts hit by GP-LCB only, 28 by GP-Mean only.",
-           size=13, color=S.MUTED, name="Only counts")
-    S.result(s, 6.05, 0.70, ["The 2", m("σ"), ms("t"), " term spends early trials on uncertain powers: hits fall for ",
-                             m("B"), " ≤ 6 (−264 at ", m("B"), " = 5) and rise for ", m("B"), " ≥ 7 (+242 at ",
-                             m("B"), " = 8)."], size=16)
-    S.footnote(s, "Source: facts.json (reference, lcb_vs_mean_at8). GP-Mean is GP-LCB with κ = 0; same GP and starts.")
+    S.header(s, "Key insights", "The uncertainty term lowers early hits and raises hits from trial 7", size=26)
+    S.picture(s, "f16_explore", 0.60, 1.70, w=6.40)
+    S.text(s, 0.60, 5.32, 6.40, 0.45,
+           "GP-LCB hits minus GP-Mean hits over the 2,184 starts, at each total number of trials.",
+           size=12, color=S.MUTED, name="Caption")
+    S.table(s, 0.60, 5.72, [3.40, 0.60, 0.60, 0.60, 0.60, 0.60], [
+        ["Total trials", "4", "5", "6", "7", "8"],
+        ["GP-LCB hits minus GP-Mean hits", "−145", "−264", "−37", "+257", "+242"],
+    ], size=13, highlight={(1, 4), (1, 5)}, row_h=0.36, name="Difference table")
+    S.text(s, 7.40, 1.75, 5.33, 4.60, [
+        "GP-LCB and GP-Mean use the same model. GP-LCB considers one more piece of information: at which powers "
+        "the model still lacks data.",
+        "It therefore tests these poorly known powers first, and its first few trials hit less often. Once this "
+        "information is in, the model judges the whole power range more accurately, and by trial 8 it hits "
+        "clearly more often.",
+        "Collecting information has a cost in the early trials and pays back when the budget reaches 8.",
+    ], size=17, after=12, name="Argument", spacing=1.08)
+    S.footnote(s, "Source: facts.json (reference, lcb_vs_mean_at8). GP-Mean selects by the predicted score alone; "
+                  "same model and starts.")
 
 
 def local_global(prs):
+    """Slide 17: the two questions answered by local and global search (text agreed with the team)."""
     s = S.new_slide(prs)
-    S.header(s, "Key insights", "Local and global GP-LCB across the 2,184 starts")
-    S.picture(s, "f17_local", 0.60, 1.70, w=7.00)
-    S.column(s, 7.95, 1.70, 4.78, "01   Starts by position of p*", 1)
-    S.table(s, 7.95, 2.12, [1.95, 0.90, 0.93, 1.00], [
-        ["Start class", "Starts", "Local", "Global"],
-        ["p* in S₃", "468", "468", "468"],
-        ["p* inside interval", "649", "649", "637"],
-        ["p* outside interval", "1,067", "0", "1,046"],
-        ["All", "2,184", "1,117", "2,151"],
-    ], size=14, highlight={(3, 2), (4, 2), (4, 3)}, row_h=0.40, name="Partition table")
-    S.text(s, 7.95, 4.25, 4.78, 1.20, [
-        "Hits at B = 8. Local search: GP-LCB restricted to untested powers inside [min S₃, max S₃].",
-        "Inside the interval local search reaches 649/649 and global search 637/649.",
-    ], size=14, color=S.MUTED, after=4, name="Notes")
-    S.result(s, 6.05, 0.70, ["Local search is capped at 1,117 hits (51.1%) by the reachability result of slide 5; "
-                             "global GP-LCB reaches 2,151 (98.5%) at ", m("B"), " = 8."], size=16)
-    S.footnote(s, "Source: work/xinhai-liu/08_local_global/08_local_global.csv; facts.json (lg_*_at8, local_ceiling_pooled).")
+    S.header(s, "Key insights", "Prior knowledge decides between a local and a full-range search", size=26)
+    S.picture(s, "f17_local", 0.60, 1.70, w=5.45)
+    S.text(s, 0.60, 4.80, 5.60, 0.45,
+           "Starts that hit the best power by trial 8, in each condition. Gold: search over the full range. "
+           "Coral: search inside the range of the first three trials.", size=12, color=S.MUTED, name="Caption")
+    S.table(s, 0.60, 5.33, [3.90, 0.85, 0.85], [
+        ["Hits, grouped by position of the best power", "Local", "Global"],
+        ["Inside the initial range (649 starts), by trial 6", "550", "354"],
+        ["Inside the initial range (649 starts), by trial 8", "649", "637"],
+        ["Outside the initial range (1,067 starts), by trial 8", "0", "1,046"],
+    ], size=12, highlight={(1, 1), (3, 2)}, row_h=0.33, name="Local global table")
+    S.text(s, 6.55, 1.75, 6.18, 5.00, [
+        "We compare local and global search because they answer two different questions.",
+        "If earlier experience already tells us that the range of the first three trials contains the best "
+        "power, that is prior knowledge. The question is then where the best parameter lies, and restricting "
+        "the search to this range finds it with fewer trials: on starts whose best power really lies inside "
+        "the range, local search hits earlier than global search.",
+        "Without such prior knowledge, the question becomes how to design the next experimental point. The "
+        "search then has to cover the full power range, with the model choosing points by how much information "
+        "is missing at each power. For starts whose best power lies outside the initial range, only global "
+        "search can find it.",
+    ], size=15, after=11, name="Argument", spacing=1.06)
+    S.footnote(s, "Source: work/xinhai-liu/08_local_global/08_local_global.csv; facts.json (lg_bracketed_miss_at6, "
+                  "lg_bracketed_miss_at8, lg_excluded_at8). Both searches use GP-LCB.")
 
 
 def conclusions(prs):

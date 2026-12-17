@@ -46,15 +46,16 @@ def contributions(prs):
          "The task comes from a real project, laser finishing of 3D-printed parts. Real-world optimization is hard, "
          "and we did not know at the start whether it could be solved in time.",
          size=15, color=MUTED, name="AI context")
-    text(s, LEFT, 5.40, 5.87, 1.30, [
+    text(s, LEFT, 5.35, 5.87, 1.45, [
         [b("What agentic AI did", color=GOLD)],
-        "Ran the large replay searches, wrote most of the code and merged our work on GitHub, "
-        "which gave us more time for the research itself.",
+        "Scaled the search. The replay loops over all 2,184 starts, six methods and every budget are too "
+        "large to write and run by hand, so agentic AI generated and ran this batch code and helped merge "
+        "our work on GitHub.",
     ], size=15, after=4, name="AI did")
-    text(s, 6.87, 5.40, 5.87, 1.30, [
+    text(s, 6.87, 5.35, 5.87, 1.45, [
         [b("What we did", color=GOLD)],
-        "Every innovation and the key derivations: the score J, the GP posterior, the LCB rule and the "
-        "hit-rate budget, each worked through by hand.",
+        "Every innovation, the key derivations and the core code: the score J, the GP model, the selection "
+        "rule and the hit-rate budget, each written and worked through by ourselves.",
     ], size=15, after=4, name="We did")
     footnote(s, ["Code and each member's experiments: ",
                  ("github.com/InGerm666/EE608-Sequential-Optimization/tree/main/work", {"link": REPO + "/tree/main/work"})])
