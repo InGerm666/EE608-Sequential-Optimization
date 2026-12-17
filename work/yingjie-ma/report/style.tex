@@ -1,0 +1,116 @@
+% EE 608 final deck — shared preamble (XeLaTeX, two passes). Page 800 x 450 pt, absolute layout on a fixed grid.
+\documentclass[12pt]{article}
+\usepackage[paperwidth=800pt,paperheight=450pt,margin=0pt]{geometry}
+\usepackage{amsmath,graphicx,xcolor,booktabs,array,colortbl}
+\usepackage{fontspec}
+\usepackage[math-style=ISO,bold-style=ISO]{unicode-math}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\usepackage{hyperref}
+
+% ---------- fonts: Georgia headlines, Arial text, math letters/digits in Arial, Greek and symbols in Lete Sans Math
+% (Lete Sans Math: SIL OFL, CTAN fonts/lete-sans-math; a copy sits in fonts/ so the deck compiles anywhere with Arial + Georgia)
+\setmainfont{Arial}
+\newfontfamily\headline{Georgia}
+\setmathfont{LeteSansMath.otf}[Path=fonts/,Scale=MatchLowercase]
+\setmathfont{Arial}[range=up/{num,latin,Latin}]
+\setmathfont{Arial Italic}[range=it/{latin,Latin}]
+\setmathfont{Arial Bold}[range=bfup/{latin,Latin,num}]
+\setmathfont{LeteSansMath.otf}[Path=fonts/,Scale=MatchLowercase,range={}]
+
+% ---------- palette
+\definecolor{ink}{HTML}{102D40}
+\definecolor{sea}{HTML}{00776A}
+\definecolor{clay}{HTML}{B44321}
+\definecolor{dust}{HTML}{5A7080}
+\definecolor{fog}{HTML}{EEF4F3}
+\definecolor{line}{HTML}{C9D6DA}
+\definecolor{mint}{HTML}{7ADFC7}
+\definecolor{sand}{HTML}{F9EEE8}
+\definecolor{plum}{HTML}{6F5AA8}
+\definecolor{lilac}{HTML}{9A4C8F}
+\definecolor{amber}{HTML}{94670A}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,
+  pdftitle={Sequential Optimization of Laser Polishing Parameters under Experimental Budget Constraints},
+  pdfauthor={Yi Lu, Yingjie Ma, Xinhai Liu},pdfsubject={EE 608 Applied Modeling and Optimization, project report}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\frenchspacing\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9000\emergencystretch=3em
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\hi}[1]{\textcolor{sea}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{clay}{\textbf{#1}}}
+\newcommand{\mut}[1]{\textcolor{dust}{#1}}
+\newcommand{\gridset}{\mathcal{P}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\W}{\,\mathrm{W}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\T}{^{\top}}
+\thickmuskip=4.6mu plus 1mu\medmuskip=3.8mu plus 1mu
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% ---------- grid (pt, origin = page south-west)
+% margins 40 | content 720 wide | header: label y=423, rule y=411, headline top y=398
+% body: y from 350 down to 92 | takeaway bar y 46..80 | caption baseline y 24
+\newcommand{\TOTAL}{20}
+\newcounter{slide}\setcounter{slide}{1}
+\newcommand{\body}{\sz{13}{18}}
+\newcommand{\smaller}{\sz{11}{15}}
+
+% \slide{SECTION}{Headline}{tikz body}
+\newcommand{\slide}[3]{%
+\clearpage\stepcounter{slide}%
+\begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt,shift={(current page.south west)},
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink}]
+  \node[anchor=base west,font=\sz{9.5}{12}\bfseries,text=sea] at (40,423) {EE 608\quad/\quad\MakeUppercase{#1}};
+  \node[anchor=base east,font=\sz{9.5}{12}\bfseries,text=dust] at (760,423) {\ifnum\value{slide}<10 0\fi\arabic{slide}\quad/\quad\TOTAL};
+  \draw[sea,line width=0.8pt] (40,411) -- (760,411);
+  \node[anchor=north west,text width=720pt,align=left,font=\headline\sz{24}{29}] at (40,398) {#2};
+  #3
+\end{tikzpicture}}
+
+% positioned blocks -------------------------------------------------
+% \blk[opts]{x}{ytop}{width}{content}   north-west anchored text block, body size
+\newcommand{\blk}[5][]{\node[anchor=north west,text width=#4pt,align=left,font=\body,#1] at (#2,#3) {#5};}
+% \sblk: same in small size
+\newcommand{\sblk}[5][]{\node[anchor=north west,text width=#4pt,align=left,font=\smaller,#1] at (#2,#3) {#5};}
+% \fig{x}{ytop}{file}   figure at natural size, north-west anchored
+\newcommand{\fig}[3]{\node[anchor=north west] at (#1,#2) {\includegraphics{figs/#3.pdf}};}
+% \take{text}  takeaway bar
+\newcommand{\take}[1]{%
+  \fill[fog] (40,46) rectangle (760,80);
+  \fill[sea] (40,46) rectangle (44,80);
+  \node[anchor=west,text width=694pt,align=left,font=\sz{13}{16.5}\bfseries] at (56,63) {#1};}
+% \capt{text}  caption / source line
+\newcommand{\capt}[1]{\node[anchor=base west,text width=720pt,align=left,font=\sz{9}{11.5},text=dust] at (40,24) {#1};}
+% \tagl[color]{x}{ybase}{LABEL}  small label
+\newcommand{\tagl}[4][sea]{\node[anchor=base west,font=\sz{9.5}{12}\bfseries,text=#1] at (#2,#3) {\MakeUppercase{#4}};}
+% \punch{x}{ytop}{width}{number}{text}  numbered punch line
+\newcommand{\punch}[5]{%
+  \node[anchor=north west,font=\headline\sz{19}{21},text=sea] at (#1,#2) {#4};
+  \node[anchor=north west,text width=\dimexpr#3pt-24pt\relax,align=left,font=\body] at ($(#1,#2)+(24,-1)$) {#5};}
+% \bignum[color]{x}{ytop}{number}{label}{labelwidth}
+\newcommand{\bignum}[6][sea]{%
+  \node[anchor=north west,font=\headline\sz{40}{42},text=#1] at (#2,#3) {#4};
+  \node[anchor=north west,text width=#6pt,align=left,font=\smaller,text=ink] at ($(#2,#3)+(0,-48)$) {#5};}
+% \card[color]{x}{ytop}{width}{height}{LABEL}{content}  tinted card with a label
+\newcommand{\card}[7][sea]{%
+  \fill[fog] (#2,#3) rectangle ($(#2,#3)+(#4,-#5)$);
+  \fill[#1] (#2,#3) rectangle ($(#2,#3)+(#4,-3)$);
+  \node[anchor=base west,font=\sz{9.5}{12}\bfseries,text=#1] at ($(#2,#3)+(12,-22)$) {\MakeUppercase{#6}};
+  \node[anchor=north west,text width=\dimexpr#4pt-24pt\relax,align=left,font=\sz{12}{16.5}] at ($(#2,#3)+(12,-32)$) {#7};}
+% \strip{x}{y}{pick index 0..13}{color}  14 grid powers; the example start (1,2,3) in ink, the pick in color
+\newcommand{\strip}[4]{%
+  \foreach \i in {0,...,13}{\draw[line,line width=.7pt,fill=white] ($(#1,#2)+(\i*9.5,0)$) circle (3.6);}
+  \foreach \i in {1,2,3}{\fill[ink] ($(#1,#2)+(\i*9.5,0)$) circle (3.9);}
+  \fill[#4] ($(#1,#2)+(#3*9.5,0)$) circle (4.6);}
+% \cardL: card with body-size text
+\newcommand{\cardL}[7][sea]{%
+  \fill[fog] (#2,#3) rectangle ($(#2,#3)+(#4,-#5)$);
+  \fill[#1] (#2,#3) rectangle ($(#2,#3)+(#4,-3)$);
+  \node[anchor=base west,font=\sz{9.5}{12}\bfseries,text=#1] at ($(#2,#3)+(14,-24)$) {\MakeUppercase{#6}};
+  \node[anchor=north west,text width=\dimexpr#4pt-28pt\relax,align=left,font=\body] at ($(#2,#3)+(14,-36)$) {#7};}

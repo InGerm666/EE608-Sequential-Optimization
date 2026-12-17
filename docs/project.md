@@ -2,7 +2,9 @@
 
 [Home](../README.md) · [Input data](../data/README.md) · [Deliverables](../final/README.md) · [中文版](project.zh-CN.md)
 
-**Proposed study** — Yi Lu, Yingjie Ma and Xinhai Liu · EE 608
+**Original proposal** · Yi Lu, Yingjie Ma and Xinhai Liu · EE 608
+
+> The [final report](../final/slides/Yingjie_Ma-Project.pdf) counts all trials, including the first three, and adds a scan-based jackknife error term to the GP covariance diagonal. This proposal records the earlier design and counts additional trials. See the [reproduction guide](../work/yingjie-ma/report/README.md) for the final comparison.
 
 ## 1. Research question
 

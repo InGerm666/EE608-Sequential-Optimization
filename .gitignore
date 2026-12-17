@@ -26,3 +26,12 @@ __pycache__/
 
 # Big outputs inside personal work folders
 /work/**/out/
+
+# Local report builds and archived drafts. The reviewed PDF is in final/slides/.
+/work/yingjie-ma/report/_previous/
+/work/yingjie-ma/report/figs/f03_problem.pdf
+/work/yingjie-ma/report/Yingjie_Ma-Project.pdf
+/work/yingjie-ma/report/*.aux
+/work/yingjie-ma/report/*.log
+/work/yingjie-ma/report/*.out
+/work/yingjie-ma/report/*.synctex.gz

@@ -1,0 +1,311 @@
+% EE 608 project report (slide deck). Build: xelatex Yingjie_Ma-Project.tex (twice). Figures: python figs.py.
+\input{style.tex}
+\begin{document}
+
+% ====================================================================== 1  TITLE
+\begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt,shift={(current page.south west)},
+  every node/.style={inner sep=0pt,outer sep=0pt,text=white}]
+  \fill[ink] (0,0) rectangle (800,450);
+  \node[anchor=base west,font=\sz{10.5}{13}\bfseries,text=mint] at (48,398) {EE 608\quad/\quad APPLIED MODELING AND OPTIMIZATION};
+  \node[anchor=north west,text width=710pt,align=left,font=\headline\sz{35}{45}] at (48,333) {Sequential Optimization of\\Laser Polishing Parameters\\under Experimental Budget Constraints};
+  \node[anchor=base west,font=\sz{15}{19}\bfseries] at (48,106) {Yi Lu \qquad Yingjie Ma \qquad Xinhai Liu};
+  \node[anchor=base west,font=\sz{12}{16}] at (48,77) {Stevens Institute of Technology};
+  \node[anchor=base west,font=\sz{11.5}{15}] at (48,42) {\href{https://github.com/InGerm666/EE608-Sequential-Optimization}{\color{mint}github.com/InGerm666/EE608-Sequential-Optimization}};
+\end{tikzpicture}
+
+% ====================================================================== 2  CONTRIBUTIONS
+\slide{Contributions}{One question, three checkable pieces}{
+  \foreach \y in {350,268,186,104}{\draw[line,line width=.7pt] (40,\y) -- (760,\y);}
+  \node[anchor=north west,font=\headline\sz{19}{23},text=sea] at (40,334) {Yi Lu};
+  \tagl[dust]{40}{290}{The surface and the choices}
+  \blk{250}{336}{510}{Mapped how the surface score responds to laser power. Showed how the starting trials shape the fitted model and which power each rule picks next.}
+  \node[anchor=north west,font=\headline\sz{19}{23},text=sea] at (40,252) {Yingjie Ma};
+  \tagl[dust]{40}{208}{Feasibility and the report}
+  \blk{250}{254}{510}{Showed which best powers stay reachable when the search is confined to the starting range. Tested recommendations between grid powers. Integrated the results and wrote the report.}
+  \node[anchor=north west,font=\headline\sz{19}{23},text=sea] at (40,170) {Xinhai Liu};
+  \tagl[dust]{40}{126}{The benchmark}
+  \blk{250}{172}{510}{Built the score tables and the replay that tests rules on recorded data. Benchmarked six rules on 2,184 starts and varied the model settings.}
+  \take{Every rule faced the same starts and was scored against the same record.}
+  \capt{Code and each member's experiments: \href{https://github.com/InGerm666/EE608-Sequential-Optimization/tree/main/work}{github.com/InGerm666/EE608-Sequential-Optimization/tree/main/work}}
+}
+
+% ====================================================================== 3  PROBLEM
+\slide{Problem description}{Process parameter selection and experimental design}{
+  \tagl{40}{339}{Research motivation}
+  \blk[font=\sz{14}{18}]{40}{326}{715}{In our ongoing surface finishing study, we need to determine which combination of process parameters produces the smoothest, most uniform surface. Testing every combination is impractical because each trial requires polishing and scanning a fresh area.}
+  \tagl{40}{244}{Choosing the next experiment}
+  \blk[font=\sz{14}{18}]{40}{231}{715}{A model can estimate the best setting from a few measurements. Choosing the next experiment poses a different problem. A trial near the predicted optimum may improve the finish, while a trial farther away may reveal a better region that the initial measurements missed.}
+  \tagl{40}{150}{Study design}
+  \blk[font=\sz{14}{18}]{40}{137}{715}{Our limited data cannot show how alternative trial sequences would have performed. We therefore compare six strategies using a public laser polishing dataset with 14 powers per condition. Each strategy starts with three measurements. The full record lets us verify its recommendation.}
+  \take{Minimize the number of trials needed to find the best recorded power in at least 90\% of starts.}
+  \capt{Source \quad A. Temmler (2020), laser micro polishing of AISI 410 stainless steel, \href{https://doi.org/10.17632/mk4jhv3h7k.1}{Mendeley Data V1}. Six conditions, 84 polished areas on one plate.}
+}
+
+% ====================================================================== 4  MODEL
+\slide{Optimization model}{Surface quality and experimental budget}{
+  \tagl{40}{338}{Surface quality objective}
+  \blk{40}{322}{332}{Each area polished at power $p$ has 3 to 7 valid roughness readings. We combine their mean $\bar a_p$ and sample standard deviation $s_p$ into a single score.}
+  \blk{40}{260}{332}{\[J(p)=\bar a_p+\lambda s_p,\qquad \lambda=1.\]}
+  \blk{40}{216}{332}{We give equal weight to roughness and variation across the area to favor a smooth, uniform finish.}
+  \blk{40}{158}{332}{For each operating condition, the optimal power minimizes this score over all 14 settings in $\gridset$.}
+  \blk{40}{122}{332}{\[\displaystyle p^\star=\argmin_{p\in\gridset}J(p).\]}
+  \draw[line,line width=.7pt] (396,350) -- (396,91);
+  \tagl{420}{338}{Experimental budget minimization}
+  \blk{420}{322}{340}{Each of the six policies $\pi\in\Pi$ starts with three measurements. It uses the data $D_t$ from the tested powers $S_t$ to select one untested power.}
+  \blk{420}{260}{340}{\[p_{t+1}=\pi(D_t)\in\gridset\setminus S_t.\]}
+  \blk{420}{216}{340}{After $B$ trials, the policy recommends the tested power with the lowest measured score.}
+  \blk{420}{174}{340}{\[\hat p_B=\argmin_{p\in S_B}J(p).\]}
+  \blk{420}{128}{340}{The hit rate $H_\pi(B)$ is the fraction of starting configurations for which $\hat p_B=p^\star$.}
+  \fill[fog] (40,43) rectangle (760,82);
+  \fill[sea] (40,43) rectangle (44,82);
+  \node[anchor=west,font=\sz{13}{16}\bfseries] at (56,62) {We minimize the trial budget for a hit rate of at least 90\%.};
+  \node[anchor=center,font=\sz{14}{17}] at (589,64) {$\displaystyle\min_{\pi\in\Pi,\ B\in\{3,\ldots,14\}}B\quad\text{subject to}\quad H_\pi(B)\ge0.90.$};
+  \capt{$B$ includes the three initial trials. We use the 5–10~µm wavelength band. Within each condition, $\lambda=0.5$, $1$ and $2$ yield the same optimal power.}
+}
+
+% 5  The three optimization problems
+\slide{Proposed solution}{Feasibility and optimality of the sequential search}{
+  \blk[font=\sz{14}{19}]{40}{348}{720}{At a fixed frequency and spot diameter, the available powers form a uniform grid.}
+  \node[font=\sz{16}{21}] at (400,307) {$\displaystyle \gridset=\{(9.125+1.835j)\,\mathrm{W}\mid j=0,\ldots,13\},\qquad U_t=\gridset\setminus S_t.$};
+  \foreach \y in {282,218,154,90}{\draw[line,line width=.7pt] (40,\y) -- (760,\y);}
+  \tagl{40}{261}{Model fitting}
+  \blk{40}{250}{162}{$\alpha\in\R^t$}
+  \blk{208}{270}{549}{Gaussian process (GP) regression minimizes a strictly convex quadratic in the weights. The Hessian is positive definite, so the stationarity condition has a unique solution.}
+  \tagl{40}{197}{Trial selection}
+  \blk{40}{186}{162}{$p_{t+1}\in U_t$}
+  \blk{208}{206}{549}{For $t<14$, the untested set is finite and nonempty. With at least two candidates it is nonconvex, since the midpoint of adjacent candidates lies outside the set.}
+  \tagl{40}{133}{Budget selection}
+  \blk{40}{122}{162}{$(\pi,B)\in\Pi\times\{3,\ldots,14\}$}
+  \blk{208}{142}{549}{We check all 72 policy and budget pairs. All six policies visit every power by trial 14, so $H_\pi(14)=1$. A minimum budget exists because the feasible set is finite and nonempty.}
+  \take{We can rank every untested power without assuming that surface quality varies monotonically.}
+  \capt{At most 11 powers remain after the initial trials. We evaluate the acquisition function at each candidate and solve the GP linear systems with NumPy.}
+}
+
+% 6  Regression
+\slide{Proposed solution}{Gaussian process regression from three measurements}{
+  \tagl{40}{340}{Measured scores and their precision}
+  \blk{40}{326}{392}{The scores at 10.960, 12.795 and 14.630~W are 80.68, 44.52 and 37.63~nm. We standardize $y$ using its mean $m$ and standard deviation $d$, so $z=(y-m\mathbf{1})/d$. We estimate each score error $e_i$ by leaving out one scan at a time.}
+  \tagl{40}{239}{Quadratic objective and stationarity condition}
+  \node[anchor=west,font=\sz{14}{17}] at (40,214) {$\displaystyle M=K+\operatorname{diag}\!\left((e_i/d)^2+10^{-6}\right),\qquad M\succ0.$};
+  \node[anchor=west,font=\sz{14}{17}] at (40,178) {$\displaystyle \min_{\alpha\in\R^t}\ \tfrac12\alpha^\top M\alpha-z^\top\alpha\qquad\Longrightarrow\qquad M\alpha=z.$};
+  \tagl{40}{139}{Prediction at an untested power}
+  \node[anchor=west,font=\sz{13.5}{17}] at (40,112) {$\displaystyle \mu_t(p)=m+d\,k_p^\top\alpha,\qquad \sigma_t^2(p)=d^2(1-k_p^\top M^{-1}k_p).$};
+  \node[anchor=base west,font=\sz{11}{14}\bfseries,text=sea] at (468,340) {Example at 40 kHz with a 125 µm spot};
+  \fig{458}{328}{f06_fit}
+  \take{Far from the three trials, the prediction returns toward their mean of 54.28 nm as uncertainty grows.}
+  \capt{The Matérn $5/2$ kernel $k(p,q)=(1+r+r^2/3)\exp(-r)$ uses $r=\sqrt{5}|p-q|/(3.670\W)$. $K$ is the covariance matrix at tested powers and $k_p$ is their covariance vector with $p$.}
+}
+
+% 7  Acquisition
+\slide{Proposed solution}{Selection of the fourth laser power}{
+  \fig{40}{350}{f07_picks}
+  \tagl{451}{339}{Lower confidence bound (GP-LCB)}
+  \node[anchor=west,font=\sz{15}{18}] at (451,307) {$\displaystyle p_4=\argmin_{p\in U_3}\bigl[\mu_3(p)-2\sigma_3(p)\bigr].$};
+  \blk{451}{277}{309}{Among untested powers, 16.465~W has the lowest predicted mean. At 20.135~W, the mean rises by 9.19~nm while $2\sigma_3$ rises by 16.60~nm.}
+  \node[anchor=north west] at (451,205) {\sz{12}{15}\renewcommand{\arraystretch}{1.32}\arrayrulecolor{line}%
+    \begin{tabular}{@{}R{70pt}R{41pt}R{40pt}R{52pt}R{40pt}@{}}
+    \textbf{Power (W)} & $\mu_3$ & $\sigma_3$ & \textbf{LCB} & \textbf{EI}\\ \midrule
+    16.465 & \hi{40.60} & 9.56 & 21.48 & 2.51\\
+    18.300 & 45.83 & 15.42 & 14.98 & \hi{2.90}\\
+    20.135 & 49.80 & 17.86 & \hi{14.07} & 2.64\\ \bottomrule
+  \end{tabular}};
+  \take{GP-LCB selects 20.135 W. Its lower bound is 7.41 nm below the bound at 16.465 W.}
+  \capt{Each criterion ranks all 11 untested powers. The table lists the choices of GP-Mean, GP-LCB and expected improvement (EI). All four statistics are in nm.}
+}
+
+% 8  Policies
+\slide{Proposed solution}{Search rules and Bayesian optimization policies}{
+  \blk{40}{350}{715}{All six policies start with the same three measurements. Let $b_t$ be the lowest measured score and $F_p$ the random score at power $p$ under the GP posterior.}
+  \tagl{40}{294}{Policy}
+  \tagl{191}{294}{Selection criterion}
+  \tagl{664}{294}{Trial 4 (W)}
+  \foreach \y in {283,252,211,180,149,118,80}{\draw[line,line width=.65pt] (40,\y) -- (760,\y);}
+  \foreach \y/\name/\pow in {267/Descending power/32.980,231/Bisection/25.640,195/GP-Mean/16.465,164/GP-LCB/20.135,133/EI/18.300,99/Two-step EI/18.300}{
+    \node[anchor=west,font=\sz{12.7}{15}\bfseries] at (40,\y) {\name};
+    \node[anchor=east,font=\sz{13}{16}] at (733,\y) {\pow};
+  }
+  \node[anchor=west,font=\body] at (191,267) {Test the highest untested power.};
+  \blk[font=\sz{12.5}{15}]{191}{245}{457}{Bisect the widest untested interval adjacent to the best measurement. If neither side is open, bisect the widest remaining interval.}
+  \node[anchor=west,font=\body] at (191,195) {Minimize the predicted mean $\mu_t(p)$.};
+  \node[anchor=west,font=\body] at (191,164) {Minimize the lower confidence bound $\mu_t(p)-2\sigma_t(p)$.};
+  \node[anchor=west,font=\body] at (191,133) {Maximize expected improvement $\mathrm{EI}_t(p)=\E[(b_t-F_p)_+\mid D_t]$.};
+  \blk[font=\sz{12.5}{15}]{191}{113}{452}{Maximize current EI plus the expected maximum EI at the next trial. Run the first trial, then update the model with its measured result.}
+  \sblk{40}{64}{715}{GP-Mean, GP-LCB and both EI policies use the same regression model. They differ in how they rank the untested powers.}
+  \capt{Two-step EI uses seven-point Gauss–Hermite quadrature for the hypothetical first outcome. Each policy recommends the tested power with the lowest measured $J$.}
+}
+
+% 9  Worked example
+\slide{Proposed solution}{Sequential model updates from trial four to trial eight}{
+  \fig{40}{352}{f09_loop}
+  \foreach \k/\tr/\sc/\bs/\col in {0/4/25.83/25.83/sea,1/5/31.45/25.83/ink,2/6/117.93/25.83/ink,3/7/51.93/25.83/ink,4/8/25.04/25.04/sea}{
+    \node[anchor=base,font=\sz{12}{14}\bfseries,text=\col] at (138.6+\k*138.2,133) {Trial \tr\quad \sc\ nm};
+    \node[anchor=base,font=\sz{10.5}{13},text=dust] at (138.6+\k*138.2,114) {Best measured \bs\ nm};
+  }
+  \take{Trials 5 to 7 did not improve the score. Trial 8 reduced it from 25.83 to 25.04 nm at 21.970 W.}
+  \capt{Each panel shows the fit before selection ($\mu_t\pm2\sigma_t$) and the subsequent outcome (open circle). For this start, GP-Mean and EI both reached 21.970~W at trial seven.}
+}
+
+% 10  External benchmark
+\slide{Validation}{Measured surface quality across six operating conditions}{
+  \fig{40}{352}{f10_sweeps}
+  \tagl{513}{339}{Experimental record}
+  \blk{513}{325}{247}{The dataset covers 84 polished areas on one AISI 410 stainless steel plate. Each sweep varies power over the same 14 settings at a fixed frequency and spot diameter.}
+  \tagl{513}{213}{Location of the minimum}
+  \blk{513}{199}{247}{In five sweeps, the best power is at least 27.475 W. At 40 kHz and 125 µm, the score reaches 25.04 nm at 21.970 W, then rises to 113.49 nm at maximum power.}
+  \take{The highest power minimizes the recorded score in only one of the six sweeps.}
+  \capt{A. Temmler (2020), \href{https://doi.org/10.17632/mk4jhv3h7k.1}{Mendeley Data V1}, CC BY 4.0. We used 558 valid white-light interferometry readings in the 5–10~µm band. Diamonds mark the minima.}
+}
+
+% 11  Matched replay and verification
+\slide{Validation}{Evaluation over all three-power starting sets}{
+  \tagl{40}{339}{Matched starting conditions}
+  \blk{40}{323}{332}{Each sweep has $\binom{14}{3}=364$ possible starts. We replay every policy on the same $6\times364=2{,}184$ starts. Of these, 468 already contain the optimum and 1,716 require additional trials.}
+  \tagl{40}{225}{Information available at each trial}
+  \blk{40}{209}{332}{The policy receives the powers, scores and standard errors measured so far, plus the list of untested powers. It selects one power before the evaluator reveals that result.}
+  \draw[line,line width=.7pt] (396,350) -- (396,100);
+  \tagl{421}{339}{Exact recovery}
+  \blk{421}{323}{339}{For policy $\pi$ and start $i$, let $\tau_i$ be the first budget that includes the best recorded power. We set $\tau_i=3$ for an initial hit.}
+  \node[font=\sz{15}{18}] at (590,231) {$\displaystyle H_\pi(B)=\frac{1}{2{,}184}\sum_{i=1}^{2{,}184}\mathbf{1}\{\tau_i\le B\}.$};
+  \tagl{421}{183}{Minimum budget for each policy}
+  \node[anchor=west,font=\sz{15}{18}] at (421,153) {$\displaystyle B_{90}(\pi)=\min\{B:H_\pi(B)\ge0.90\}.$};
+  \blk{421}{123}{338}{The pooled target requires at least 1,966 hits.}
+  \take{Replacing all hidden scores and standard errors left all 144,144 next-trial decisions unchanged.}
+  \capt{The check covers 6 policies, 2,184 starts and 11 decisions per start. Replays share the same physical measurements, so their hit rates describe this dataset.}
+}
+
+% 12  Main result
+\slide{Validation}{Five policies reach the pooled target in eight trials}{
+  \fig{40}{352}{f12_convergence}
+  \tagl{508}{339}{Exact hits out of 2,184 starts}
+  \node[anchor=north west] at (508,323) {\sz{11.5}{15}\renewcommand{\arraystretch}{1.38}\arrayrulecolor{line}%
+    \begin{tabular}{@{}L{100pt}R{39pt}R{39pt}R{31pt}@{}}
+    \textbf{Policy} & $B=7$ & $B=8$ & $B_{90}$\\ \midrule
+    \hi{GP-LCB} & \hi{1,948} & \hi{2,151} & \hi{8}\\
+    EI & 1,807 & 2,033 & 8\\
+    Descending power & 1,918 & 2,023 & 8\\
+    Bisection & 1,825 & 2,021 & 8\\
+    Two-step EI & 1,816 & 1,997 & 8\\
+    GP-Mean & 1,691 & 1,909 & 9\\ \bottomrule
+  \end{tabular}};
+  \blk[font=\sz{12.5}{16.5}]{508}{151}{252}{At seven trials GP-LCB fell 18 hits short. The eighth trial raised its hit rate from 89.19\% to 98.49\%.}
+  \take{The minimum budget among the six reference policies is eight trials, including the initial three.}
+  \capt{Each policy retains the best measured score, so its hit rate cannot decrease as the budget grows. The reference GP uses a length scale of two grid steps and no interpolation.}
+}
+
+% 13  Secondary criterion
+\slide{Validation}{Recovery rates within each operating condition}{
+  \fig{40}{348}{f13_heat}
+  \tagl{532}{339}{Secondary analysis}
+  \blk{532}{325}{228}{Five policies met the pooled target at the same budget. We then checked whether each one reached 90\% in every sweep.}
+  \node[anchor=west,font=\sz{14}{17}] at (532,227) {$\displaystyle B_{90}^{\mathrm{all}}(\pi)=\max_c B_{90,c}(\pi).$};
+  \blk{532}{190}{228}{Each sweep requires 328 hits out of 364. GP-LCB recorded its lowest rate at 40 kHz and 200 µm, with 348 hits (95.6\%).}
+  \take{At eight trials, GP-LCB was the only reference policy to exceed 90\% in all six sweeps.}
+  \capt{The six central columns report hit rates at a fixed budget of eight. The last column gives the first budget that meets the target in every sweep.}
+}
+
+% 14  Sensitivity analysis
+\slide{Validation}{Sensitivity to model settings and interpolation}{
+  \fig{40}{354}{f14_knobs}
+  \tagl{40}{158}{Length scale}
+  \blk[font=\sz{12.5}{16.5}]{40}{144}{338}{Increasing the length scale from two to four grid steps gave 2,046 hits in seven trials (93.7\%). Reaching 90\% in every sweep still required eight trials.}
+  \tagl{409}{158}{Interpolation before trial four}
+  \blk[font=\sz{12.5}{16.5}]{409}{144}{351}{At a relative precision of 0.25, the worst eight-trial hit rate fell from 95.60\% to 79.95\%. The interpolated values reuse the first three scores and add no new observations.}
+  \take{The seven-trial result comes from tuning on the same plate. It needs independent validation.}
+  \capt{We varied one setting at a time. Shading marks the reference. Fixed, linearly interpolated half-step scores use precision relative to the least precise initial measurement.}
+}
+
+% 15  Role of the response curve
+\slide{Key insights}{High-power search and the location of the optimum}{
+  \fig{40}{352}{f15_descending}
+  \tagl{514}{340}{Five sweeps with high optima}
+  \blk{514}{325}{246}{The optimum lies among the four highest powers. Testing in descending order guarantees a hit within four additional trials.}
+  \tagl{514}{217}{An interior optimum}
+  \blk{514}{202}{246}{At 40~kHz and 125~µm, six powers exceed 21.970~W. If the start omits the optimum, it must include at least two higher powers for descending search to reach it by trial eight.}
+  \take{At five trials, descending search led with 1,478 hits across the six sweeps. GP-LCB had 1,035.}
+  \capt{At eight trials the descending policy found the best power in all 1,820 starts in the left panel. It succeeded in 203 of 364 starts in the right panel.}
+}
+
+% 16  Controlled comparison
+\slide{Key insights}{The value of exploration depends on the trial budget}{
+  \fig{40}{352}{f16_explore}
+  \tagl{513}{338}{Paired comparison}
+  \blk{513}{324}{247}{We used identical starting data and the same fitting procedure. GP-Mean uses $\kappa=0$ and GP-LCB uses $\kappa=2$ in the same criterion $\mu_t-\kappa\sigma_t$.}
+  \tagl{513}{229}{Outcomes at eight trials}
+  \node[anchor=north west] at (513,216) {\sz{12}{15}\renewcommand{\arraystretch}{1.30}\arrayrulecolor{line}%
+    \begin{tabular}{@{}L{163pt}R{64pt}@{}}
+    \textbf{Optimum recovered by} & \textbf{Starts}\\ \midrule
+    Both policies & 1,881\\
+    \hi{GP-LCB only} & \hi{270}\\
+    GP-Mean only & 28\\
+    Neither policy & 5\\ \bottomrule
+  \end{tabular}};
+  \take{GP-Mean led by 264 hits at five trials. By eight trials, GP-LCB led by 242 hits (11.1 percentage points).}
+  \capt{Each bar gives the difference in exact hits on the same 2,184 starts. Positive values favor GP-LCB. The policies refit the model after each measurement.}
+}
+
+% 17  Restricted feasible set
+\slide{Key insights}{Restricting the search to the initial power interval}{
+  \fig{40}{352}{f17_local}
+  \tagl{514}{339}{Feasibility limit}
+  \blk{514}{324}{246}{In 1,067 starts, the optimum lay outside the interval from the lowest to the highest starting power. Any policy confined to that interval has a hit rate of at most}
+  \node[anchor=west,font=\sz{15}{18}] at (514,213) {$\displaystyle \frac{2{,}184-1{,}067}{2{,}184}=51.1\%.$};
+  \tagl{514}{174}{Starts spanning the optimum}
+  \blk[font=\sz{12}{16}]{514}{160}{246}{For the 649 starts that spanned but missed the optimum, local search had 550 hits by trial six. Full-grid search had 354.}
+  \take{Restricting the interval makes the 90\% target infeasible, regardless of the trial budget.}
+  \capt{Both searches used GP-LCB. Identifying the 649 starts required the full record. The three initial scores alone cannot certify that the optimum lies inside the interval.}
+}
+
+% 18  Decision and alternative stopping rule
+\slide{Major conclusions}{Fixed and adaptive budgets for GP-LCB}{
+  \blk[font=\sz{14}{19}]{40}{348}{718}{For this benchmark, we recommend three initial trials and five GP-LCB selections over the full grid. The final recommendation is the tested power with the lowest measured score.}
+  \node[anchor=north west] at (40,292) {\sz{13}{16}\renewcommand{\arraystretch}{1.6}\arrayrulecolor{line}%
+    \begin{tabular}{@{}L{150pt}R{85pt}R{80pt}R{108pt}R{94pt}R{135pt}@{}}
+    \textbf{Stopping rule} & \textbf{Mean trials} & \textbf{Range} & \textbf{Exact hits} & \textbf{Hit rate} & \textbf{Lowest sweep rate}\\ \midrule
+    \hi{Fixed budget} & \hi{8.00} & \hi{8} & \hi{2,151} & \hi{98.49\%} & \hi{95.60\%}\\
+    Adaptive stopping & 8.92 & 5–12 & 2,044 & 93.59\% & 61.54\%\\ \bottomrule
+  \end{tabular}};
+  \tagl{40}{183}{Adaptive stopping criterion}
+  \blk[font=\sz{12.5}{17}]{40}{168}{343}{Stop when every remaining lower bound is at least the best measured score, or when no power remains.}
+  \node[anchor=west,font=\sz{14}{17}] at (40,109) {$\displaystyle \min_{p\in U_t}[\mu_t(p)-2\sigma_t(p)]\geq \min_{p\in S_t}J(p).$};
+  \tagl{421}{183}{Performance of the stopping rule}
+  \blk[font=\sz{12.5}{17}]{421}{168}{339}{Adaptive stopping took more than eight trials in 1,391 of 2,184 starts. All 140 misses occurred at 40~kHz and 200~µm, where the rule stopped before reaching the optimum.}
+  \take{The fixed budget saved six trials per sweep and recovered 1,683 of the 1,716 initial misses.}
+  \capt{Savings are relative to testing all 14 powers. Both policies used the reference settings $\kappa=2$ and $\ell=3.670\W$. The adaptive rule could exceed the eight-trial budget.}
+}
+
+% 19  Error analysis
+\slide{Major conclusions}{Measurement uncertainty and the cost of a missed optimum}{
+  \tagl{40}{339}{Sensitivity to measurement error}
+  \blk{40}{324}{337}{At 40~kHz and 200~µm, accounting for uncertainty in the measured scores raised the eight-trial hit count from 303 to 348 out of 364.}
+  \blk{40}{247}{337}{Setting every $e_i$ to zero gives all scores the same precision. With the jackknife estimates, observations with larger errors exert less influence on the fit.}
+  \tagl{40}{160}{Numerical stability}
+  \blk[font=\sz{12.5}{17}]{40}{145}{337}{All reference GP-LCB systems solved successfully. The largest observed condition number of $M$ was 158.1.}
+  \draw[line,line width=.7pt] (396,350) -- (396,95);
+  \tagl{420}{339}{Relative increase in surface score}
+  \node[anchor=west,font=\sz{15}{19}] at (420,299) {$\displaystyle g_8=100\,\frac{J(\hat p_8)-J(p^\star)}{J(p^\star)}\,\%.$};
+  \node[anchor=north west] at (420,256) {\sz{12.5}{16}\renewcommand{\arraystretch}{1.41}\arrayrulecolor{line}%
+    \begin{tabular}{@{}L{233pt}R{87pt}@{}}
+    \textbf{Eight-trial outcome} & \textbf{Score gap}\\ \midrule
+    Mean over all 2,184 starts & 0.175\%\\
+    Mean over the 33 misses & \bad{11.59\%}\\
+    Largest observed gap & \bad{44.60\%}\\ \bottomrule
+  \end{tabular}};
+  \blk[font=\sz{12.5}{17}]{420}{140}{340}{In three sweeps, the top two scores differed by less than 1~nm. Selecting the runner-up still counts as a miss.}
+  \take{The scans estimate variability within one polished area. Repeatability across parts remains unknown.}
+  \capt{The uncertainty comparison changes only the score errors $e_i$. Both fits retain the $10^{-6}$ diagonal term. Score gaps use the measured minimum in the same sweep.}
+}
+
+% 20  Independent validation
+\slide{Future work}{Experimental validation between recorded powers}{
+  \node[anchor=north west] at (40,346) {\includegraphics[width=350pt]{figs/f20_offgrid.pdf}};
+  \tagl{416}{339}{A candidate for the next experiment}
+  \blk{416}{324}{344}{A separate five-point fit at 40~kHz and 125~µm predicts a minimum of \hi{24.58 nm at 21.265 W}. The best recorded score is 25.04 nm at 21.970 W.}
+  \tagl{416}{244}{Paired trials on independent plates}
+  \blk{416}{229}{344}{Test both powers on fresh areas of each plate in random order. Estimate the paired difference in $J$ and its uncertainty across plates.}
+  \tagl{416}{152}{Validation of the trial budget}
+  \blk[font=\sz{12.5}{17}]{416}{137}{344}{Compare the two- and four-step length scales at both budgets on new sweeps. Hide the untested scores until each policy makes its choice.}
+  \take{The dataset contains no measurement at 21.265 W. A physical trial is needed to assess the predicted gain.}
+  \capt{We minimized the five-point GP mean on a 0.001~W mesh. The band spans $\mu_5\pm2\sigma_5$. SE denotes the estimated standard error of the measured score at 18.300~W.}
+}
+
+\end{document}

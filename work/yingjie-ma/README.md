@@ -1,12 +1,18 @@
-# Yingjie Ma · Local power search
+# Yingjie Ma · Report and feasibility analysis
 
-[Team slide plan and evidence](REPORT_PLAN.md) · [Figure 04](results/04_update.png) · [Figure 04 data](results/04_update.csv)
+**[Team report](../../final/slides/Yingjie_Ma-Project.pdf)** · [Reproduction instructions](report/README.md) · [Verified results](report/facts.json)
+
+The report evaluates six policies over the full power grid. The example below illustrates a separate search restricted to the starting interval. The early [slide outline](REPORT_PLAN.md) records the original plan.
+
+## Local power search
+
+[Model and feasibility analysis](LOCAL_BO.md) · [Figure 04](results/04_update.png) · [Figure 04 data](results/04_update.csv)
 
 Run `python work/yingjie-ma/plot_update.py` to recreate Figure 04 in `out/slides/`. This example searches all 14 powers. The local example below uses a different starting triple.
 
-The `stopping/`, `continuous/` and `smoothing/` directories contain exploratory studies. The separate `search.py` heuristic compares power and frequency at a fixed spot size. Its scores do not enter the six-policy comparison.
+The `stopping/`, `continuous/` and `smoothing/` directories contain exploratory studies. The separate `search.py` heuristic compares power and frequency at a fixed spot size. Its scores do not enter the six-policy comparison. For the separate 42-setting study, run the scripts under `smoothing/` in order, starting with `joint_budget.py`, followed by `joint_compare.py` and `eight_trials.py`.
 
-[Model and feasibility analysis](LOCAL_BO.md) · [Trial history](results/trace.csv) · [Hit rates](results/hits.csv)
+[Trial history](results/trace.csv) · [Hit rates](results/hits.csv)
 
 At 40 kHz with a 125 µm spot, the best recorded power was **21.970 W**. The example reached it on trial 4. After trial 5 the fitted curve predicted **21.265 W**, which has no measurement in this dataset.
 

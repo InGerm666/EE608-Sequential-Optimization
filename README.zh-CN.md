@@ -1,53 +1,33 @@
-[English](README.md)
+# 有限实验预算下的激光抛光参数序贯优化
 
-# EE608 · 有限实验预算下的激光抛光功率优化
+EE 608 · Yi Lu、Yingjie Ma、Xinhai Liu
 
-Yi Lu · Yingjie Ma · Xinhai Liu
+**[阅读 20 页英文报告](final/slides/Yingjie_Ma-Project.pdf)** · [策略对比表](work/xinhai-liu/09_performance/09_performance.csv) · [复现步骤](work/yingjie-ma/report/README.md) · [English](README.md)
 
-[项目书](docs/project.zh-CN.md) · [输入数据](data/README.zh-CN.md) · [出图 prompt](prompts/) · [定稿说明](final/README.zh-CN.md)
+每次实验都要抛光并扫描一块新区域。已经测了三个功率后，下一次选在哪里？我们在六个工况下分别枚举 364 种三点开局，比较六种策略需要多少次实验才能找到该工况下得分最低的实测功率。
 
-同一工况下手里只有三个实测点，第四次该测哪个功率？我们比较几种搜索策略（简单规则、GP-LCB/EI、两步前瞻、开局插值一次），看各自要追加几次实验才能找到实测最低分。主案例 40 kHz、125 µm，另外五个工况做对照。
+## 主要结论
 
-**状态｜实验进行中，还没有最终结果。**
+六种参考策略中，**达到总体 90% 命中率的最低预算是 8 次，包含起始 3 次和追加 5 次**。五种策略并列达到这个目标。进一步按工况检查，只有 GP-LCB 在第 8 次时六个工况的命中率都超过了 90%。
+
+- 2,184 个开局中有 468 个已经包含最优点。其余 1,716 个开局中，GP-LCB 找回了 1,683 个。合计命中 2,151 个，命中率为 98.49%。
+- 同一批数据上，把长度尺度从两档改为四档后，总体达标预算降到 7 次。这个调参结果还需要独立样件验证。
+- 每个工况单独比较 14 档功率。表面得分为同一区域 5–10 µm 波段粗糙度的均值加样本标准差，越低越好。所有记录来自同一块钢板。
+
+## 逐轮选点示例
+
+在 40 kHz、125 µm 工况下，初始功率为 10.960、12.795 和 14.630 W。每轮对未测功率计算预测均值减去两倍模型标准差，选择该值最低的功率，实测后再拟合。最终推荐已测功率中得分最低的一档。
+
+![第 4 次至第 8 次的模型更新和实测结果](final/slides/trial-updates.png)
+
+这条轨迹在第 8 次测到 21.970 W。第 20 页的 21.265 W 来自另一组五点拟合，尚无该功率的实测结果。
+
+## 代码与数据
+
+[数据说明](data/README.zh-CN.md) · [起点与选点](work/yi-lu/) · [回放与策略](work/xinhai-liu/04_algorithms/) · [可行域分析](work/yingjie-ma/LOCAL_BO.md) · [报告数值](work/yingjie-ma/report/facts.json)
 
 ## 怎么协作
 
-```
-work/<名字>/   ← 自己的草稿区，什么都能放，只改自己的文件夹
-prompts/       ← 每张图的出图 prompt（Prompt）和检查项（Check）
-final/         ← 每张图一个干净脚本 + PNG/SVG + CSV，汇报只用这里的东西
-```
+[原始项目书](docs/project.zh-CN.md)与[出图要求](prompts/README.md)保留研究设计过程。组员在各自的工作目录中维护实验代码，正式报告见本页顶部。[协作说明](AGENTS.md)记录分工与提交流程。
 
-1. 在 `work/<你的名字>/` 里随便试，经常 push。
-2. 某张图能说明问题了，就提炼进 `final/`：一个脚本、对照 prompt 逐项检查，开 PR。
-3. Yingjie 用 `final/` 里的图做报告。
-
-## 直接发给 Claude Code 或 Codex
-
-**同步进度**
-
-> Read AGENTS.md. Pull the latest main and tell me in a few lines which figures are done, which are missing, and what changed recently.
-
-**保存我的草稿**
-
-> Read AGENTS.md. Commit and push everything new in my work/ folder.
-
-**把一张图提炼成定稿**（02 换成你的图号）
-
-> Read AGENTS.md. Promote my figure 02 from work/ to final/ following prompts/02_starts.md. Show me the plot and the check results, then open a PR.
-
-## 环境
-
-Python 3.12，在项目根目录：
-
-~~~bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-~~~
-
-## 分工
-
-Yi Lu、Xinhai Liu：评分、搜索算法、批量实验和出图。Yingjie Ma：整合结果、核对图中数字、撰写报告和汇报 PDF。
-
-数据来自 [Temmler (2020), Mendeley Data V1](https://doi.org/10.17632/mk4jhv3h7k.1)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+数据改编自 Andre Temmler (2020)，[Mendeley Data V1](https://doi.org/10.17632/mk4jhv3h7k.1)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。
