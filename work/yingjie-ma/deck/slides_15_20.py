@@ -94,7 +94,7 @@ def local_global(prs):
 def conclusions(prs):
     """Slide 18: replay results, choice of policy and search range."""
     s = S.new_slide(prs)
-    S.header(s, "Major conclusions", "Conclusions")
+    S.header(s, "Major conclusions", "Conclusions of the Optimization Method")
     items = [
         ("Eight trials met the 90% target",
          "In replay, GP-LCB found the best measured power in 2,151 of 2,184 runs (98.49%). Testing eight "

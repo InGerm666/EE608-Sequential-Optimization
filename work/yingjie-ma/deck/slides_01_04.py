@@ -1,8 +1,8 @@
 """Slides 1-4: title, contributions with AI contribution, motivation, optimization model."""
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
-from style import (GOLD, LEFT, MUTED, REPO, WIDTH, column, footnote, header, it, key_line, new_slide,
-                   sub, table, text, b)
+from style import (GOLD, LEFT, MUTED, REPO, RULE, WIDTH, column, footnote, header, it, key_line, new_slide,
+                   rect, sub, table, text, b)
 
 TEMMLER = ["A. Temmler et al. (2020), ",
            ("Applied Surface Science 510, 145272", {"link": "https://doi.org/10.1016/j.apsusc.2020.145272"}),
@@ -27,12 +27,15 @@ def title(prs):
 
 def contributions(prs):
     s = new_slide(prs)
-    header(s, "Contributions", "Our ideas and derivations; AI scaled the search")
+    # One gold heading in place of the usual kicker and title (edited by hand in the deck, kept verbatim).
+    text(s, LEFT, 0.46, WIDTH, 0.47, "CONTRIBUTIONS And AI StateMent", size=28, color=GOLD, bold=True, name="Kicker")
+    rect(s, LEFT, 1.43, WIDTH, 0.01, RULE, "Header rule")
+    rect(s, LEFT, 1.42, 0.62, 0.03, GOLD, "Header accent")
     people = [
         ("01   Yi Lu", "The surface and the choices",
          "Mapped how the score responds to power. Showed how three starts shape the model and which power each rule picks next."),
         ("02   Yingjie Ma", "Feasibility and the report",
-         "Showed which optima stay reachable inside the starting range. Integrated the results and wrote the report."),
+         "Showed which optima stay reachable inside the starting range. Integrated the results and organize(merge) the report."),
         ("03   Xinhai Liu", "Experimental evaluation",
          "Scored 84 areas and compared six policies across 2,184 starts. Tested how GP settings affected the number of trials needed for a 90% hit rate."),
     ]
