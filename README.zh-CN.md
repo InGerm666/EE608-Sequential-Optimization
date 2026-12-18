@@ -2,7 +2,7 @@
 
 EE 608 · Yi Lu、Yingjie Ma、Xinhai Liu
 
-**[阅读 20 页英文报告](final/slides/Yingjie_Ma-Project.pdf)** · [策略对比表](work/xinhai-liu/09_performance/09_performance.csv) · [复现步骤](work/yingjie-ma/report/README.md) · [English](README.md)
+**[阅读 20 页英文报告](final/slides/EE608_final_presentation.pdf)** · [可编辑 PowerPoint](final/slides/EE608_final_presentation.pptx) · [策略对比表](work/xinhai-liu/09_performance/09_performance.csv) · [复现步骤](work/yingjie-ma/report/README.md) · [English](README.md)
 
 每次实验都要抛光并扫描一块新区域。已经测了三个功率后，下一次选在哪里？我们在六个工况下分别枚举 364 种三点开局，比较六种策略需要多少次实验才能找到该工况下得分最低的实测功率。
 
@@ -28,6 +28,6 @@ EE 608 · Yi Lu、Yingjie Ma、Xinhai Liu
 
 ## 怎么协作
 
-[原始项目书](docs/project.zh-CN.md)与[出图要求](prompts/README.md)保留研究设计过程。组员在各自的工作目录中维护实验代码，正式报告见本页顶部。[协作说明](AGENTS.md)记录分工与提交流程。
+[原始项目书](docs/project.zh-CN.md)保留研究设计过程。组员在各自的工作目录中维护实验代码，正式报告见本页顶部。[协作说明](AGENTS.md)记录分工与提交流程。
 
 数据改编自 Andre Temmler (2020)，[Mendeley Data V1](https://doi.org/10.17632/mk4jhv3h7k.1)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。

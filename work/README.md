@@ -1,6 +1,6 @@
 # Team experiments
 
-[Report](../final/slides/Yingjie_Ma-Project.pdf) · [Reproducible analysis](yingjie-ma/report/README.md) · [Results table](xinhai-liu/09_performance/09_performance.csv)
+[Report](../final/slides/EE608_final_presentation.pdf) · [Reproducible analysis](yingjie-ma/report/README.md) · [Results table](xinhai-liu/09_performance/09_performance.csv)
 
 The folders below also contain preliminary work. Some runs use different noise models, search ranges or recommendation rules. The report specifies the six reference policies.
 

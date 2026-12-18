@@ -1,6 +1,6 @@
 # Earlier slide outline
 
-> This plan predates the final analysis. Use the [20-page report](../../final/slides/Yingjie_Ma-Project.pdf) for the title, page order and conclusions. The [report guide](report/README.md) documents the final trial budgets and scoring rules.
+> This plan predates the final analysis. Use the [20-page report](../../final/slides/EE608_final_presentation.pdf) for the title, page order and conclusions. The [report guide](report/README.md) documents the final trial budgets and scoring rules.
 
 EE 608 · Yi Lu, Yingjie Ma, Xinhai Liu · [Project code](https://github.com/InGerm666/EE608-Sequential-Optimization)
 

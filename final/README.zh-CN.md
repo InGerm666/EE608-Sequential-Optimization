@@ -14,7 +14,7 @@
 | `figures/NN_name.png` + `.svg` | 脚本生成的英文图 |
 | `tables/NN_name.csv` | 图里画的数字，由脚本生成 |
 
-每张图要画什么、要满足什么，见 [prompts/](../prompts/)。图通过 PR 进入 `final/`，PR 里写清检查结果。七张图：01 response、02 starts、03 selection、04 update、05 convergence、06 interpolation、07 sensitivity。
+图通过 PR 进入 `final/`，PR 里写清检查结果。七张图：01 response、02 starts、03 selection、04 update、05 convergence、06 interpolation、07 sensitivity。
 
 ## 提交前核对
 

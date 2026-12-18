@@ -4,7 +4,7 @@
 
 **Original proposal** · Yi Lu, Yingjie Ma and Xinhai Liu · EE 608
 
-> The [final report](../final/slides/Yingjie_Ma-Project.pdf) counts all trials, including the first three, and adds a scan-based jackknife error term to the GP covariance diagonal. This proposal records the earlier design and counts additional trials. See the [reproduction guide](../work/yingjie-ma/report/README.md) for the final comparison.
+> The [final report](../final/slides/EE608_final_presentation.pdf) counts all trials, including the first three, and adds a scan-based jackknife error term to the GP covariance diagonal. This proposal records the earlier design and counts additional trials. See the [reproduction guide](../work/yingjie-ma/report/README.md) for the final comparison.
 
 ## 1. Research question
 
@@ -79,6 +79,6 @@ Before batch runs, record the grid, hyperparameters, tie rule and interpolation 
 
 ## 6. Planned implementation
 
-Code is written in each member's `work/` folder first. Each figure that supports a claim is then reduced to one script in `final/code/` that reads only `data/`; see [AGENTS.md](../AGENTS.md) and the [figure prompts](../prompts/). Keep the workbook extractor at [src/prepare.py](../src/prepare.py).
+Code is written in each member's `work/` folder first. Each figure that supports a claim is then reduced to one script in `final/code/` that reads only `data/`; see [AGENTS.md](../AGENTS.md). Keep the workbook extractor at [src/prepare.py](../src/prepare.py).
 
 Start with 10.960, 12.795 and 14.630 W at 40 kHz and 125 µm. Test that trial four sees only those scores. Show how the fourth measurement changes the prediction and decision for trial five. Expand to all starts after checking this trace.

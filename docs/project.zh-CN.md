@@ -10,7 +10,7 @@ Yi Lu · Yingjie Ma · Xinhai Liu
 
 **项目分工。** Yi Lu 和 Xinhai Liu 共同完成全表穷举、优化算法设计与实现、批量对比实验、结果复核和全部图表制作。Yingjie Ma 负责整合实验结果和图表、撰写报告、制作最终汇报 PDF。协作方式见[首页](../README.zh-CN.md#怎么协作)。
 
-> **原始方案。** 这里的预算按追加次数计算。[正式报告](../final/slides/Yingjie_Ma-Project.pdf)使用包含最初三次的总次数，并在高斯过程协方差矩阵的对角线上加入逐区估计的测量误差项。最终分工和结论见报告，复现步骤见[说明](../work/yingjie-ma/report/README.md)。
+> **原始方案。** 这里的预算按追加次数计算。[正式报告](../final/slides/EE608_final_presentation.pdf)使用包含最初三次的总次数，并在高斯过程协方差矩阵的对角线上加入逐区估计的测量误差项。最终分工和结论见报告，复现步骤见[说明](../work/yingjie-ma/report/README.md)。
 
 ## 1. 动机
 

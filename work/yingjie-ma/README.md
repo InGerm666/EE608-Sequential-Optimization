@@ -1,6 +1,6 @@
 # Yingjie Ma · Report and feasibility analysis
 
-**[Team report](../../final/slides/Yingjie_Ma-Project.pdf)** · [Reproduction instructions](report/README.md) · [Verified results](report/facts.json)
+**[Team report](../../final/slides/EE608_final_presentation.pdf)** · [Reproduction instructions](report/README.md) · [Verified results](report/facts.json)
 
 The report evaluates six policies over the full power grid. The example below illustrates a separate search restricted to the starting interval. The early [slide outline](REPORT_PLAN.md) records the original plan.
 
