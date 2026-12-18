@@ -1,6 +1,6 @@
 # Final report
 
-**[Download the 20-slide deck (PDF)](slides/EE608_final_presentation.pdf)** · [Editable PowerPoint](slides/EE608_final_presentation.pptx) · [Deck source](../work/yingjie-ma/deck/README.md) · [Results table](../work/xinhai-liu/09_performance/09_performance.csv) · [中文版](../README.zh-CN.md)
+**[Download the 20-slide deck (PDF)](slides/EE608_final_presentation.pdf)** · [Editable PowerPoint](slides/EE608_final_presentation.pptx) · [Deck source](../work/yingjie-ma/deck/README.md) · [Results table](../work/xinhai-liu/09_performance/09_performance.csv)
 
 The deck, its PDF export and the [page 9 preview](slides/trial-updates.png) are in `slides/`. Edit the `.pptx` directly in PowerPoint and export the PDF, or change the generator in [`work/yingjie-ma/deck/`](../work/yingjie-ma/deck/README.md) and run `python final/slides/build.py --pdf`. The [numerical results](../work/yingjie-ma/report/facts.json) and the figure code stay in `work/yingjie-ma/report/`. The separate `code/`, `figures/` and `tables/` directories were reserved for per-figure scripts and are not used.
 

@@ -26,4 +26,5 @@ Find out who the user is from `git config user.name` (Yi Lu → `work/yi-lu/`, X
 
 - Use the user's own Git identity. Never commit as someone else.
 - English in `final/` and commit messages.
+- Every figure must come from code in this repository. Commit the script that generates it together with the figure.
 - Never commit credentials, `.local/`, `runs/` or files over 50 MB.

@@ -3,7 +3,7 @@
 EE 608 · Applied Modeling and Optimization · Stevens Institute of Technology
 <br>Yi Lu · Yingjie Ma · Xinhai Liu
 
-**[Read the 20-slide deck](final/slides/EE608_final_presentation.pdf)** · [Editable PowerPoint](final/slides/EE608_final_presentation.pptx) · [Results table](work/xinhai-liu/09_performance/09_performance.csv) · [Reproduce the analysis](work/yingjie-ma/report/README.md) · [中文版](README.zh-CN.md)
+**[Read the 20-slide deck](final/slides/EE608_final_presentation.pdf)** · [Editable PowerPoint](final/slides/EE608_final_presentation.pptx) · [Results table](work/xinhai-liu/09_performance/09_performance.csv) · [Reproduce the analysis](work/yingjie-ma/report/README.md)
 
 Each laser polishing trial requires processing and scanning a fresh area. We studied how to choose the next power after three initial measurements and how many trials it takes to find the best recorded power. We replayed six policies on all 364 starting triples in each of six operating conditions.
 
@@ -45,3 +45,7 @@ The [original proposal](docs/project.md) documents the planning stage. The [prom
 ## Data attribution
 
 Adapted from Andre Temmler (2020), [Mendeley Data V1](https://doi.org/10.17632/mk4jhv3h7k.1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected six complete power sweeps, removed duplicate records and converted the workbook to two CSV files.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The data keep the CC BY 4.0 terms of the original data set.

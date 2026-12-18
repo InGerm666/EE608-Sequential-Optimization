@@ -1,6 +1,6 @@
 # Sequential power selection for laser polishing
 
-[Home](../README.md) · [Input data](../data/README.md) · [Deliverables](../final/README.md) · [中文版](project.zh-CN.md)
+[Home](../README.md) · [Input data](../data/README.md) · [Deliverables](../final/README.md)
 
 **Original proposal** · Yi Lu, Yingjie Ma and Xinhai Liu · EE 608
 

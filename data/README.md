@@ -1,6 +1,6 @@
 # Public measurements
 
-[Home](../README.md) · [Study design](../docs/project.md) · [中文版](README.zh-CN.md)
+[Home](../README.md) · [Study design](../docs/project.md)
 
 Andre Temmler (2020). *Data for: Influence of pulse duration and pulse frequency on micro-roughness for laser micro polishing (LµP) of stainless steel AISI 410*. [Mendeley Data, V1](https://data.mendeley.com/datasets/mk4jhv3h7k/1). [DOI](https://doi.org/10.17632/mk4jhv3h7k.1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
