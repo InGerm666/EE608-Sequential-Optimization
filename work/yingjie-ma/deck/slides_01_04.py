@@ -32,8 +32,9 @@ def contributions(prs):
     rect(s, LEFT, 1.43, WIDTH, 0.01, RULE, "Header rule")
     rect(s, LEFT, 1.42, 0.62, 0.03, GOLD, "Header accent")
     people = [
-        ("01   Yi Lu", "The surface and the choices",
-         "Mapped how the score responds to power. Showed how three starts shape the model and which power each rule picks next."),
+        ("01   Yi Lu", "Power sweeps and trial choices",
+         "I plotted six power sweeps and checked how often resampling changed the best power. "
+         "I compared how each rule chose the fourth trial after the same three starts."),
         ("02   Yingjie Ma", "Feasibility and the report",
          "Showed which optima stay reachable inside the starting range. Integrated the results and organize(merge) the report."),
         ("03   Xinhai Liu", "Experimental evaluation",

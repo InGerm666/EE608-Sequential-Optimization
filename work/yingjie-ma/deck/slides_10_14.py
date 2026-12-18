@@ -8,27 +8,30 @@ K = "Validation"
 
 def data_set(prs):
     s = S.new_slide(prs)
-    S.header(s, K, "Data set: Temmler et al. (2020), six power sweeps")
-    S.picture(s, "f10_sweeps", 0.60, 1.70, w=7.25)
-    S.column(s, 8.20, 1.70, 4.53, "01   Measurements", 1)
-    S.text(s, 8.20, 2.12, 4.53, 1.25, [
-        "84 areas: 6 conditions (frequency, spot diameter) × 14 powers, 9.125–32.980 W in 1.835 W steps.",
-        "3–7 valid scans per area (558 of 588); Sa in the 5–10 µm band.",
+    S.header(s, K, "Five of six sweeps favor the upper end of the power range")
+    S.picture(s, "f10_sweeps", 0.60, 1.70, w=7.05)
+    S.column(s, 7.95, 1.70, 4.78, "01   Measurements", 1)
+    S.text(s, 7.95, 2.12, 4.78, 1.25, [
+        "The 84 areas cover 6 combinations of frequency and spot diameter, each at 14 powers from 9.125 to 32.980 W in 1.835 W steps.",
+        "We used 558 of 588 Sa scans in the 5–10 µm band (3–7 per area).",
     ], size=14, after=4, name="Measurements")
-    S.column(s, 8.20, 3.55, 4.53, "02   Recorded optimum per condition", 2)
-    S.table(s, 8.20, 3.95, [1.45, 1.05, 0.95, 1.08], [
-        ["Condition", "p* (W)", "J (nm)", "Margin (nm)"],
-        ["40 kHz, 125 µm", "21.970", "25.04", "0.79"],
-        ["60 kHz, 125 µm", "31.145", "20.14", "2.35"],
-        ["80 kHz, 125 µm", "31.145", "20.64", "0.91"],
-        ["40 kHz, 140 µm", "27.475", "21.42", "7.63"],
-        ["40 kHz, 160 µm", "32.980", "20.41", "2.72"],
-        ["40 kHz, 200 µm", "29.310", "24.88", "0.93"],
-    ], size=13, highlight={(1, 0), (1, 1)}, row_h=0.30, name="Optimum table")
-    S.result(s, 6.20, 0.60, [m("p"), sup("*"), " lies among the four highest powers in five conditions; "
-                             "at 40 kHz, 125 µm it is interior (21.970 W, index 7 of 0–13)."], size=16)
-    S.footnote(s, "A. Temmler et al. (2020), Mendeley Data V1, CC BY 4.0. Margin: J of the second-best power minus J(p*). "
-                  "Diamonds in the figure mark p*.")
+    S.column(s, 7.95, 3.55, 4.78, "02   Recorded optimum per condition", 2)
+    # P(best): bootstrap of each area's scans, 5,000 resamples, seed 0 (work/yi-lu/fig01_response.py).
+    S.table(s, 7.95, 3.95, [1.40, 0.82, 0.80, 0.93, 0.83], [
+        ["Condition", "p* (W)", "J (nm)", "Margin (nm)", "P(best)"],
+        ["40 kHz, 125 µm", "21.970", "25.04", "0.79", "71.3%"],
+        ["60 kHz, 125 µm", "31.145", "20.14", "2.35", "78.2%"],
+        ["80 kHz, 125 µm", "31.145", "20.64", "0.91", "62.7%"],
+        ["40 kHz, 140 µm", "27.475", "21.42", "7.63", "99.7%"],
+        ["40 kHz, 160 µm", "32.980", "20.41", "2.72", "81.5%"],
+        ["40 kHz, 200 µm", "29.310", "24.88", "0.93", "62.5%"],
+    ], size=12, highlight={(1, 0), (1, 1)}, row_h=0.30, name="Optimum table")
+    S.result(s, 6.20, 0.60,
+             "In five sweeps, one of the four highest powers scored best. In our example, 21.970 W beat "
+             "20.135 W by just 0.79 nm. If 20.135 W is the best a search finds, we count a miss.", size=16)
+    S.footnote(s, "A. Temmler et al. (2020), Mendeley Data V1, CC BY 4.0. Diamonds mark the best recorded power (p*). "
+                  "Margin is the gap to the next lowest score. P(best) shows how often p* ranked first "
+                  "in 5,000 bootstrap resamples of scans within each area.")
 
 
 def replay(prs):
